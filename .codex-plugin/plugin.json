@@ -1,6 +1,6 @@
 {
   "name": "neomundi-measurement",
-  "version": "0.3.0-rc.2",
+  "version": "0.3.0",
   "description": "NeoMundi REST/SSE measurement connector for pilot evaluation.",
   "author": {
     "name": "NeoMundi"
@@ -12,5 +12,5 @@
     "shortDescription": "Mesurer une exécution d’IA avec REST ou SSE"
   },
   "requires_local_executor": true,
-  "license": "Apache-2.0"
+  "license": "MIT"
 }

@@ -42,9 +42,9 @@ export function mcpbManifest() {
       + '(100 measurement requests included, no card), and further test credits are granted on request.\n\n'
       + 'A measurement grants no execution permission, is not a compliance verdict, and proves neither '
       + 'truthfulness nor the absence of hallucination.',
-    author: { name: 'Neomundi Recherche', url: 'https://neomundi.org' },
+    author: { name: 'Neomundi Recherche', email: 'contact@neomundi.org', url: 'https://github.com/neomundi-io' },
     repository: { type: 'git', url: 'https://github.com/neomundi-io/neomundi-measurement-mcp.git' },
-    license: 'Apache-2.0',
+    license: 'MIT',
     homepage: 'https://neomundi.org',
     documentation: 'https://github.com/neomundi-io/neomundi-measurement-mcp#readme',
     support: 'https://neomundi.org/contact',
@@ -80,7 +80,7 @@ export function mcpbManifest() {
     // Node 24 is required, not preferred: the adapter uses JSON.rawJSON to keep
     // API numbers byte-exact, and fails outright on an older runtime.
     compatibility: { platforms: ['darwin', 'win32', 'linux'], runtimes: { node: '>=24.0.0' } },
-    privacy_policies: ['https://neomundi.org/politique-de-confidentialite'],
+    privacy_policies: ['https://neomundi.org/en/privacy-policy', 'https://neomundi.org/politique-de-confidentialite'],
   };
 }
 

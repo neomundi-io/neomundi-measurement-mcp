@@ -94,7 +94,7 @@ See [audit and verification](docs/MCP_PLUGIN_AUDIT.md).
 
 ## Install from the MCP registry (MCPB bundle)
 
-Licence: Apache-2.0, Copyright 2026 Sebastien FAVRE. The licence does not cover
+Licence: MIT, Copyright (c) 2026 Sebastien FAVRE. The licence does not cover
 the NeoMundi name and logo, the legal texts under `legal/`, or the measurement
 API itself. See `LICENSE` and `NOTICE`.
 

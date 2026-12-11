@@ -1,6 +1,6 @@
 {
   "name": "neomundi-measurement-mcp-repository",
-  "version": "0.3.0-rc.2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Repository-level entry points. The connector itself is runtime/; see runtime/package.json.",
@@ -16,5 +16,5 @@
     "start:stdio": "node runtime/stdio.mjs",
     "build:plugin": "node scripts/build-plugin.mjs"
   },
-  "license": "Apache-2.0"
+  "license": "MIT"
 }
