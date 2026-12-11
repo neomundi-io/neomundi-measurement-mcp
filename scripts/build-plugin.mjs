@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const PLUGIN_FILES = Object.freeze([
+  'LICENSE', 'NOTICE',
   'plugin.json', 'mcp.json', '.mcp.json', '.codex-plugin/plugin.json',
   '.agents/plugins/marketplace.json', 'README_FR.md', 'README.md',
   'docs/PLUGIN_FR.md', 'docs/PLUGIN.md', 'docs/MCP_PLUGIN_AUDIT.md',

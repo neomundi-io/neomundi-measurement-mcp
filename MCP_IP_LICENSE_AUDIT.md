@@ -10,6 +10,36 @@ n'attribue pas.
 
 ---
 
+## 0ter. Décision du 2026-12-11 — licence du connecteur : Apache-2.0
+
+**Décidé par Sébastien Favre**, titulaire des droits, avant l'inscription au
+registre MCP officiel.
+
+| | |
+|---|---|
+Titulaire des droits | **Sébastien Favre** — `Copyright 2026 Sebastien FAVRE` (`NOTICE`) |
+Éditeur et exploitant | **Neomundi Recherche**, autorisée par le titulaire à exploiter et distribuer le connecteur (déclaration du titulaire, 2026-12-11) |
+Licence | **Apache-2.0** (`LICENSE`), comme le catalogue `neomundi-integrations` |
+Hors licence | la marque et le logo NeoMundi (Apache-2.0 §6), les textes juridiques sous `legal/`, l'API et l'instrument de mesure |
+
+**Pourquoi un connecteur ouvert ne livre pas l'instrument.** Audit du
+2026-12-11 sur les 141 fichiers suivis : le code **ne calcule aucun score** ;
+il relaie une requête vers l'API et restitue la réponse. Les seules formules
+présentes sont des **aides de lecture** de champs de réponse (`G / 0.60`,
+`min(1, N / E)`…), déjà publiées, plus en détail, dans la documentation
+**publique** du SDK Python (`neomundi-python-sdk`, `docs/LIMITES.md`,
+`docs/CONTRAT_API.md`). Aucun secret, aucune trace locale : porte de
+publication `PASS`.
+
+L'autorisation du titulaire à l'association **existe par écrit et signée**
+(déclaration du titulaire, 2026-12-11 ; le document n'est pas versé dans ce
+dépôt public).
+
+⚠ **Ce que cette décision ne règle pas** : la propriété de la marque et de la
+méthodologie *Law E* reste ouverte (§0bis).
+
+---
+
 ## 0bis. Décision du 2026-11-01 — et ce qu'elle ne règle pas
 
 **Neomundi Recherche, association loi 1901, est l'entité éditrice** et porte le
