@@ -1,5 +1,5 @@
 {
-  "name": "neomundi-measurement-mcp-private",
+  "name": "neomundi-measurement-mcp",
   "version": "0.3.0-rc.1",
   "private": true,
   "type": "module",
