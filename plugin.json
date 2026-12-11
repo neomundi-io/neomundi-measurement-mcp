@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "neomundi-measurement",
-  "version": "0.3.0-rc.1",
+  "version": "0.3.0-rc.2",
   "description": "Measure an existing AI execution or receive generation and measurements through NeoMundi REST/SSE.",
   "author": {
     "name": "Neomundi Recherche",
@@ -87,7 +87,7 @@
         }
       },
       "publication": {
-        "release_notes": "0.3.0-rc.1 — first candidate prepared for submission. Measurement card with explicit measured/unmeasured separation, five-signal restitution with the cause of every absence, evaluator provenance, validation against a bundled REST/SSE contract, and published terms of service and privacy policy in French and English. No automatic retry, and no measurement is ever fabricated.",
+        "release_notes": "0.3.0-rc.2 — first candidate prepared for submission. Measurement card with explicit measured/unmeasured separation, five-signal restitution with the cause of every absence, evaluator provenance, validation against a bundled REST/SSE contract, and published terms of service and privacy policy in French and English. No automatic retry, and no measurement is ever fabricated.",
         "translations": {
           "fr-FR": {
             "subtitle": "Mesurer une exécution d’IA",
