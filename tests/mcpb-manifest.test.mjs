@@ -33,6 +33,13 @@ test('the key is asked for at install time, masked, and never shipped', () => {
   assert.equal(m.server.mcp_config.env.NEOMUNDI_API_BASE_URL, 'https://api.neomundi.io');
 });
 
+test('the bundle ships its licence and declares it', () => {
+  assert.equal(mcpbManifest().license, 'Apache-2.0');
+  assert.ok(PLUGIN_FILES.includes('LICENSE'));
+  assert.ok(PLUGIN_FILES.includes('NOTICE'));
+  assert.equal(runtimePackage.license, 'Apache-2.0');
+});
+
 test('Node 24 is declared, because the adapter fails outright below it', () => {
   assert.equal(mcpbManifest().compatibility.runtimes.node, '>=24.0.0');
 });

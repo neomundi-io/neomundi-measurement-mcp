@@ -94,6 +94,10 @@ See [audit and verification](docs/MCP_PLUGIN_AUDIT.md).
 
 ## Install from the MCP registry (MCPB bundle)
 
+Licence: Apache-2.0, Copyright 2026 Sebastien FAVRE. The licence does not cover
+the NeoMundi name and logo, the legal texts under `legal/`, or the measurement
+API itself. See `LICENSE` and `NOTICE`.
+
 Listed in the official MCP registry as `io.github.neomundi-io/measurement`, as an
 MCPB bundle attached to this repository's GitHub releases.
 

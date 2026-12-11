@@ -44,6 +44,7 @@ export function mcpbManifest() {
       + 'truthfulness nor the absence of hallucination.',
     author: { name: 'Neomundi Recherche', url: 'https://neomundi.org' },
     repository: { type: 'git', url: 'https://github.com/neomundi-io/neomundi-measurement-mcp.git' },
+    license: 'Apache-2.0',
     homepage: 'https://neomundi.org',
     documentation: 'https://github.com/neomundi-io/neomundi-measurement-mcp#readme',
     support: 'https://neomundi.org/contact',

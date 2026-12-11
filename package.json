@@ -15,5 +15,6 @@
     "demo": "node runtime/demo.mjs",
     "start:stdio": "node runtime/stdio.mjs",
     "build:plugin": "node scripts/build-plugin.mjs"
-  }
+  },
+  "license": "Apache-2.0"
 }
