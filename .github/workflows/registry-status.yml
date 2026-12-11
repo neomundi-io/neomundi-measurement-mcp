@@ -1,0 +1,75 @@
+# Change the status of ONE published version in the official MCP registry:
+# active, deprecated, or deleted. Never touches the GitHub release or the code.
+#
+# MANUAL AND GATED, like publish-mcp-registry.yml: it runs only when started by
+# hand with the exact confirmation string. GitHub OIDC login, no secret.
+#
+# First use, 2026-12-11: mark 0.3.0-rc.1 (does not start in Claude Desktop,
+# DEVREL-MCPB-01) and 0.3.0-rc.2 (superseded) as deprecated.
+name: registry-status
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Exact version, e.g. 0.3.0-rc.1'
+        required: true
+      status:
+        description: 'active, deprecated or deleted'
+        required: true
+        default: deprecated
+      message:
+        description: 'Reason shown with the status'
+        required: true
+      confirm:
+        description: 'Type exactly: change the MCP registry status'
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  MCP_PUBLISHER_VERSION: v1.8.26
+  SERVER_NAME: io.github.neomundi-io/measurement
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse without the exact confirmation
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          STATUS: ${{ inputs.status }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [ "$CONFIRM" = "change the MCP registry status" ] || { echo "Confirmation string does not match."; exit 1; }
+          case "$STATUS" in active|deprecated|deleted) ;; *) echo "Invalid status: $STATUS"; exit 1;; esac
+          printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$' || { echo "Invalid version: $VERSION"; exit 1; }
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl -fsSLO "${base}/${archive}"
+          curl -fsSLO "${base}/${archive}.sigstore.json"
+          cosign verify-blob "$archive" \
+            --bundle "${archive}.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+          tar xzf "$archive" mcp-publisher
+
+      - name: Change the status
+        env:
+          STATUS: ${{ inputs.status }}
+          VERSION: ${{ inputs.version }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          set -euo pipefail
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher status --status "$STATUS" --message "$MESSAGE" "$SERVER_NAME" "$VERSION"
