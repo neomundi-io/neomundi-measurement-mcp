@@ -77,6 +77,24 @@ hébergé n’a pas été mis à jour ou qualifié par ce test. Lire
 [les preuves et réserves](docs/MCP_PLUGIN_AUDIT.md) avant toute généralisation.
 La prochaine release est préparée avec un contrat vérifiable côté API et côté client.
 
+## Installer depuis le registre MCP (paquet MCPB)
+
+Inscrit au registre MCP officiel sous `io.github.neomundi-io/measurement`, comme
+paquet MCPB attaché aux releases GitHub de ce dépôt.
+
+1. Créez un compte d'essai gratuit sur <https://controltower.neomundi.io/welcome> :
+   100 requêtes de mesure incluses, sans carte. Des crédits de test
+   supplémentaires sont attribués sur demande. L'accès est offert par Neomundi
+   Recherche ; rien n'est vendu.
+2. Installez le paquet dans un client compatible MCPB. Il demande votre clé
+   NeoMundi, la garde masquée, et la transmet au serveur local par son
+   environnement.
+3. Demandez à votre assistant de mesurer une exécution avec NeoMundi.
+
+Node.js 24 ou plus récent. Le paquet est construit depuis la même liste de
+fichiers auditée que le plugin local (`scripts/build-mcpb.mjs`) et publié par le
+workflow manuel `publish-mcp-registry.yml`, qui exige une confirmation tapée.
+
 ## Installer et comprendre
 
 - [Installer le plugin local](docs/PLUGIN_FR.md)

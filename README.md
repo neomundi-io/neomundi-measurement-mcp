@@ -92,6 +92,22 @@ an isolated Codex profile; an independent MCP SDK client exercised the installed
 REST/SSE entry against a local stand-in. These are not hosted API tests.
 See [audit and verification](docs/MCP_PLUGIN_AUDIT.md).
 
+## Install from the MCP registry (MCPB bundle)
+
+Listed in the official MCP registry as `io.github.neomundi-io/measurement`, as an
+MCPB bundle attached to this repository's GitHub releases.
+
+1. Create a free trial account at <https://controltower.neomundi.io/welcome>:
+   100 measurement requests are included, no card. Further test credits are
+   granted on request. Access is offered by Neomundi Recherche; nothing is sold.
+2. Install the bundle in an MCPB-capable client. It asks for your NeoMundi key,
+   stores it masked, and passes it to the local server through its environment.
+3. Ask your assistant to measure an execution with NeoMundi.
+
+Requires Node.js 24 or later. The bundle is built from the same audited file
+list as the local plugin (`scripts/build-mcpb.mjs`) and published by the manual,
+confirmation-gated workflow `publish-mcp-registry.yml`.
+
 ## Install and run
 
 - [Plugin installation](docs/PLUGIN.md) · [Français](docs/PLUGIN_FR.md)
