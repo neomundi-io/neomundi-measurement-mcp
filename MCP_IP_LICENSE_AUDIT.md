@@ -10,6 +10,27 @@ n'attribue pas.
 
 ---
 
+## 0quater. Décision du 2026-12-11 (soir) — la licence passe en MIT
+
+**Décidé par Sébastien Favre**, titulaire des droits. Elle remplace la décision
+§0ter du même jour, qui reste exacte pour ce qu'elle couvre.
+
+| | |
+|---|---|
+Pourquoi | le formulaire de l'annuaire d'extensions de Claude Desktop indique qu'Anthropic considère en priorité des extensions **sous licence MIT**. Même raisonnement que pour le paquet n8n le 2026-12-01 |
+Licence | **MIT** (`LICENSE`), à partir de la version `0.3.0` |
+Versions antérieures | `0.3.0-rc.1` et `0.3.0-rc.2`, publiées sous **Apache-2.0**, le restent |
+Titulaire, éditeur | inchangés : `Copyright (c) 2026 Sebastien FAVRE` ; Neomundi Recherche autorisée par écrit |
+Hors licence | inchangé : le nom et le logo NeoMundi, les textes sous `legal/`, l'API et l'instrument de mesure (`NOTICE`) |
+
+⚠ **Ce qui change réellement.** Apache-2.0 excluait la marque par son
+article 6 ; MIT n'en dit rien. La marque reste protégée par le droit des
+marques indépendamment de la licence du code, et `NOTICE` le déclare. MIT ne
+contient pas non plus de licence de brevet explicite. L'audit §0ter (le code
+ne calcule aucun score, aucune formule non déjà publique) vaut à l'identique.
+
+---
+
 ## 0ter. Décision du 2026-12-11 — licence du connecteur : Apache-2.0
 
 **Décidé par Sébastien Favre**, titulaire des droits, avant l'inscription au

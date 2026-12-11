@@ -3,7 +3,7 @@
   "name": "io.github.neomundi-io/measurement",
   "title": "NeoMundi Measurement",
   "description": "Measure an AI execution with NeoMundi: measured and unmeasured signals, each with its cause.",
-  "version": "0.3.0-rc.2",
+  "version": "0.3.0",
   "websiteUrl": "https://controltower.neomundi.io/welcome",
   "repository": {
     "url": "https://github.com/neomundi-io/neomundi-measurement-mcp",
@@ -12,7 +12,7 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/neomundi-io/neomundi-measurement-mcp/releases/download/v0.3.0-rc.2/neomundi-measurement-mcp-0.3.0-rc.2.mcpb",
+      "identifier": "https://github.com/neomundi-io/neomundi-measurement-mcp/releases/download/v0.3.0/neomundi-measurement-mcp-0.3.0.mcpb",
       "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
       "transport": { "type": "stdio" }
     }

@@ -34,10 +34,14 @@ test('the key is asked for at install time, masked, and never shipped', () => {
 });
 
 test('the bundle ships its licence and declares it', () => {
-  assert.equal(mcpbManifest().license, 'Apache-2.0');
+  assert.equal(mcpbManifest().license, 'MIT');
   assert.ok(PLUGIN_FILES.includes('LICENSE'));
   assert.ok(PLUGIN_FILES.includes('NOTICE'));
-  assert.equal(runtimePackage.license, 'Apache-2.0');
+  assert.equal(runtimePackage.license, 'MIT');
+});
+
+test('the author points at the GitHub organisation, as the Claude Desktop directory requires', () => {
+  assert.equal(mcpbManifest().author.url, 'https://github.com/neomundi-io');
 });
 
 test('Node 24 is declared, because the adapter fails outright below it', () => {

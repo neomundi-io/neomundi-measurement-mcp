@@ -79,7 +79,7 @@ La prochaine release est préparée avec un contrat vérifiable côté API et c�
 
 ## Installer depuis le registre MCP (paquet MCPB)
 
-Licence : Apache-2.0, Copyright 2026 Sebastien FAVRE. Elle ne couvre ni le nom
+Licence : MIT, Copyright (c) 2026 Sebastien FAVRE. Elle ne couvre ni le nom
 et le logo NeoMundi, ni les textes juridiques sous `legal/`, ni l'API de mesure
 elle-même. Voir `LICENSE` et `NOTICE`.
 
