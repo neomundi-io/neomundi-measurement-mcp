@@ -51,10 +51,10 @@ export function mcpbManifest() {
     icon: 'assets/icon-512.png',
     server: {
       type: 'node',
-      entry_point: 'runtime/stdio.mjs',
+      entry_point: 'runtime/mcpb-main.mjs',
       mcp_config: {
         command: 'node',
-        args: ['${__dirname}/runtime/stdio.mjs'],
+        args: ['${__dirname}/runtime/mcpb-main.mjs'],
         env: {
           NEOMUNDI_API_KEY: '${user_config.neomundi_api_key}',
           NEOMUNDI_API_BASE_URL: 'https://api.neomundi.io',
