@@ -31,9 +31,12 @@ présentes sont des **aides de lecture** de champs de réponse (`G / 0.60`,
 `docs/CONTRAT_API.md`). Aucun secret, aucune trace locale : porte de
 publication `PASS`.
 
-⚠ **Ce que cette décision ne règle pas** : l'autorisation du titulaire à
-l'association devrait exister **par écrit** ; la propriété de la marque et de
-la méthodologie *Law E* reste ouverte (§0bis).
+L'autorisation du titulaire à l'association **existe par écrit et signée**
+(déclaration du titulaire, 2026-12-11 ; le document n'est pas versé dans ce
+dépôt public).
+
+⚠ **Ce que cette décision ne règle pas** : la propriété de la marque et de la
+méthodologie *Law E* reste ouverte (§0bis).
 
 ---
 
