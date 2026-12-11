@@ -8,6 +8,31 @@ import { loadConfiguration } from './config.mjs';
 import { createMcpServer } from './server.mjs';
 import { isObject, owns, parseApiJson, parseInputJson } from './contract.mjs';
 
+/** Chunks of a readable stream, read through its 'data' and 'end' events.
+ *
+ * Deliberately NOT `for await (... of input)`. Claude Desktop runs extensions
+ * in a host that rebinds process.stdin's methods (on, read, push...) onto its
+ * own Readable but leaves Symbol.asyncIterator on the real stdin, which never
+ * receives a byte: async iteration waited forever and `initialize` went
+ * unanswered (DEVREL-MCPB-01, 2026-12-11). Events go through the rebound
+ * methods, so they work in that host and in a plain Node process alike.
+ */
+async function* chunksOf(input) {
+  const queue = [];
+  let ended = false, failure = null, wake = null;
+  const signal = () => { const w = wake; wake = null; w?.(); };
+  input.on('data', chunk => { queue.push(chunk); signal(); });
+  input.on('end', () => { ended = true; signal(); });
+  input.on('error', error => { failure = error; signal(); });
+  input.resume?.();
+  for (;;) {
+    if (queue.length) { yield queue.shift(); continue; }
+    if (failure) throw failure;
+    if (ended) return;
+    await new Promise(resolve => { wake = resolve; });
+  }
+}
+
 export async function runStdio({ environment = process.env, input = process.stdin,
   output = process.stdout, fetchImpl = globalThis.fetch } = {}) {
   const config = loadConfiguration({ ...environment,
@@ -55,8 +80,8 @@ export async function runStdio({ environment = process.env, input = process.stdi
   try {
     const decoder = new TextDecoder('utf-8', { fatal: true });
     let buffer = '';
-    for await (const bytes of input) {
-      buffer += decoder.decode(bytes, { stream: true });
+    for await (const bytes of chunksOf(input)) {
+      buffer += decoder.decode(typeof bytes === 'string' ? Buffer.from(bytes) : bytes, { stream: true });
       let newline;
       while ((newline = buffer.indexOf('\n')) >= 0) {
         const line = buffer.slice(0, newline).replace(/\r$/, '');

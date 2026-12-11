@@ -16,7 +16,7 @@ export const PLUGIN_FILES = Object.freeze([
   // never uses it: `server.mjs` imports it at module load, so a package
   // without this file fails at import rather than at first use.
   ...['adapter', 'config', 'contract', 'guidance', 'integrity', 'oauth', 'presentation',
-    'reference', 'response-contracts', 'schema-validation', 'server', 'stdio', 'mcpb-main', 'upstream'].map(n => `runtime/${n}.mjs`),
+    'reference', 'response-contracts', 'schema-validation', 'server', 'stdio', 'upstream'].map(n => `runtime/${n}.mjs`),
   // The measurement card. NOT optional: contract.mjs imports card.mjs for the
   // tool's _meta and server.mjs serves the resource, so a package without
   // these two files fails at import — the plugin would not start at all.
