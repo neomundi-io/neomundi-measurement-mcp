@@ -4,27 +4,11 @@
 
 # NeoMundi Measurement for AI Agents
 
-**[Get an API key — 500 free observations](https://controltower.neomundi.io/welcome)**
+Run a measurement from an MCP client and inspect the available signals and their provenance.
 
-### Give your AI agents access to measurable evidence.
+[![Get an API key — 500 free observations](https://img.shields.io/static/v1?label=API&message=500%20free%20observations&color=1d4ed8&style=flat)](https://controltower.neomundi.io/welcome)
 
-**Your agents produce answers. NeoMundi makes their behavior measurable.**
-
-**Bring runtime AI measurement into agent workflows through MCP.**
-
-Measure an execution just produced or use the supported generation interface; make the resulting signals available for monitoring and decisions within the consuming workflow.
-
-Measure an existing execution or generate with measurements through an MCP interface. Keep the signal, its status and its provenance available to the tools and workflows that need it.
-
-**One measurement primitive. Multiple applications. Multiple infrastructures.**
-
-**[Choose your path](#choose-your-path)** · **[Install and run](#install-and-run)** · **[See the verification record](#where-we-stand)**
-
-NeoMundi product chain — INSTALL → TRACE → **MEASURE** → VERIFY → ACT. This repository is the **agent access path**: it lets an AI assistant measure an execution it just produced, and validates the response against the versioned wire contracts. It is an access interface to the instrument, not a stage of its own.
-
-[Product architecture](https://github.com/neomundi-io/.github/blob/main/docs/PRODUCT_ARCHITECTURE.md) · [Capability audit](https://github.com/neomundi-io/.github/blob/main/docs/V2_FUNCTIONAL_AUDIT_2026-11-15.md) · [All components](https://github.com/orgs/neomundi-io/repositories)
-
-**[neomundi.io](https://neomundi.io/)**
+[Choose an installation](#choose-your-path) · [Install](#install-and-run) · [Verification record](#where-we-stand)
 
 </div>
 
