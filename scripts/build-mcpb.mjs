@@ -14,8 +14,7 @@
  * 🔴 The bundle carries NO credential. The user's NeoMundi key is asked for at
  * install time (`user_config`, `sensitive: true`), stored by the client, and
  * passed to the server through its environment -- never through a tool
- * argument. Access is offered: a free trial account includes 100 measurement
- * requests, and further test credits are granted on request.
+ * argument. Access is offered: a self-service API key includes 500 free observations.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -38,8 +37,8 @@ export function mcpbManifest() {
       + 'to the NeoMundi measurement API, and read the result: the decision and the basis it was taken on, '
       + 'every measured signal, and every unmeasured signal with the cause of its absence. No value is '
       + 'computed, rescaled or rounded, and a missing measurement is never shown as a favourable one.\n\n'
-      + `Access is offered by Neomundi Recherche: create a free trial account at ${SIGNUP_URL} `
-      + '(100 measurement requests included, no card), and further test credits are granted on request.\n\n'
+      + `Access is offered by Neomundi Recherche: create an account and verify your email at ${SIGNUP_URL} `
+      + '(500 free observations included).\n\n'
       + 'A measurement grants no execution permission, is not a compliance verdict, and proves neither '
       + 'truthfulness nor the absence of hallucination.',
     author: { name: 'Neomundi Recherche', email: 'contact@neomundi.org', url: 'https://github.com/neomundi-io' },
@@ -65,7 +64,7 @@ export function mcpbManifest() {
       neomundi_api_key: {
         type: 'string',
         title: 'NeoMundi API key',
-        description: `Your NeoMundi key. Free trial account (100 measurements included): ${SIGNUP_URL}`,
+        description: `Your NeoMundi key. Self-service API key (500 free observations included): ${SIGNUP_URL}`,
         sensitive: true,
         required: true,
       },
