@@ -4,6 +4,8 @@
 
 # NeoMundi Measurement for AI Agents
 
+**[Get an API key — 500 free observations](https://controltower.neomundi.io/welcome)**
+
 ### Give your AI agents access to measurable evidence.
 
 **Your agents produce answers. NeoMundi makes their behavior measurable.**
@@ -101,9 +103,8 @@ API itself. See `LICENSE` and `NOTICE`.
 Listed in the official MCP registry as `io.github.neomundi-io/measurement`, as an
 MCPB bundle attached to this repository's GitHub releases.
 
-1. Create a free trial account at <https://controltower.neomundi.io/welcome>:
-   100 measurement requests are included, no card. Further test credits are
-   granted on request. Access is offered by Neomundi Recherche; nothing is sold.
+1. [Create an account and verify your email](https://controltower.neomundi.io/welcome) to get your API key in
+   self-service. The trial includes 500 free observations.
 2. Install the bundle in an MCPB-capable client. It asks for your NeoMundi key,
    stores it masked, and passes it to the local server through its environment.
 3. Ask your assistant to measure an execution with NeoMundi.
