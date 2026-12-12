@@ -4,27 +4,11 @@
 
 # NeoMundi Measurement pour les agents IA
 
-**[Créer une clé API — 500 observations offertes](https://controltower.neomundi.io/welcome)**
+Lancez une mesure depuis un client MCP et consultez les signaux disponibles et leur provenance.
 
-### Donnez à vos agents IA accès à des mesures documentées.
+[![Créer une clé API — 500 observations offertes](https://img.shields.io/static/v1?label=API&message=500%20observations%20offertes&color=1d4ed8&style=flat)](https://controltower.neomundi.io/welcome)
 
-**Vos agents produisent des réponses. NeoMundi rend leur comportement mesurable.**
-
-**Intégrez la mesure des IA en exécution aux workflows de vos agents via MCP.**
-
-Mesurez une exécution qui vient d'être produite ou utilisez l'interface de génération prise en charge ; rendez les signaux disponibles pour la surveillance et les décisions du workflow consommateur.
-
-Mesurez une exécution existante ou générez avec des mesures via une interface MCP. Conservez le signal, son statut et sa provenance pour les outils et parcours qui en ont besoin.
-
-**Une primitive de mesure. Plusieurs applications. Plusieurs infrastructures.**
-
-**[Choisir son parcours](#choisir-son-parcours)** · **[Installer](#installer-et-comprendre)** · **[Consulter les vérifications](#validation-réelle-du-plugin)**
-
-Chaîne produit NeoMundi — INSTALL → TRACE → **MEASURE** → VERIFY → ACT. Ce dépôt est le **chemin d'accès pour agents** : il permet à un assistant d'IA de mesurer une exécution qu'il vient de produire, et valide la réponse contre les contrats de fil versionnés. C'est une interface d'accès à l'instrument, pas une étape à part entière.
-
-[Architecture produit](https://github.com/neomundi-io/.github/blob/main/docs/PRODUCT_ARCHITECTURE.fr.md) · [Audit des capacités](https://github.com/neomundi-io/.github/blob/main/docs/V2_FUNCTIONAL_AUDIT_2026-11-15.md) · [Tous les composants](https://github.com/orgs/neomundi-io/repositories)
-
-**[neomundi.io](https://neomundi.io/)**
+[Choisir une installation](#choisir-son-parcours) · [Installer](#installer-et-comprendre) · [Vérifications](#validation-réelle-du-plugin)
 
 </div>
 
