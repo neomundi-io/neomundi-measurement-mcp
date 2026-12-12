@@ -4,6 +4,8 @@
 
 # NeoMundi Measurement pour les agents IA
 
+**[Créer une clé API — 500 observations offertes](https://controltower.neomundi.io/welcome)**
+
 ### Donnez à vos agents IA accès à des mesures documentées.
 
 **Vos agents produisent des réponses. NeoMundi rend leur comportement mesurable.**
@@ -86,10 +88,8 @@ elle-même. Voir `LICENSE` et `NOTICE`.
 Inscrit au registre MCP officiel sous `io.github.neomundi-io/measurement`, comme
 paquet MCPB attaché aux releases GitHub de ce dépôt.
 
-1. Créez un compte d'essai gratuit sur <https://controltower.neomundi.io/welcome> :
-   100 requêtes de mesure incluses, sans carte. Des crédits de test
-   supplémentaires sont attribués sur demande. L'accès est offert par Neomundi
-   Recherche ; rien n'est vendu.
+1. [Créez un compte et validez votre e-mail](https://controltower.neomundi.io/welcome) pour obtenir votre clé API en
+   libre-service. L’essai inclut 500 observations offertes.
 2. Installez le paquet dans un client compatible MCPB. Il demande votre clé
    NeoMundi, la garde masquée, et la transmet au serveur local par son
    environnement.
