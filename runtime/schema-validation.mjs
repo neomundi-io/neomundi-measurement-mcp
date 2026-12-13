@@ -1,6 +1,7 @@
 /** Validator for the keyword set used by our immutable bundled 2020-12 schemas.
  * Unknown assertion keywords are refused at load time, never silently ignored.
- * `format` is an annotation, as in the default 2020-12 vocabulary.
+ * `format`, `title`, `description`, `default` and `version` are annotations,
+ * as in the default 2020-12 vocabulary: they never change a result.
  * No coercion, defaults, response mutation, remote refs or downloaded code.
  */
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v) && !JSON.isRawJSON(v);
@@ -34,7 +35,8 @@ const equal = (a, b) => {
 };
 const KEYS = new Set(['$schema', '$id', '$defs', '$ref', 'type', 'const', 'enum',
   'properties', 'required', 'additionalProperties', 'items', 'anyOf', 'allOf',
-  'if', 'then', 'else', 'minimum', 'maximum', 'minLength', 'maxLength', 'pattern', 'format']);
+  'if', 'then', 'else', 'minimum', 'maximum', 'minLength', 'maxLength', 'pattern', 'format',
+  'not', 'contains', 'minItems', 'maxItems', 'title', 'description', 'default', 'version']);
 
 export function compileSchema(root) {
   function check(s) {
@@ -44,7 +46,7 @@ export function compileSchema(root) {
     if (s.$ref && !s.$ref.startsWith('#/$defs/')) throw Error('remote_schema_ref_refused');
     if (s.pattern) new RegExp(s.pattern, 'u');
     for (const map of [s.properties, s.$defs]) if (map) for (const v of Object.values(map)) check(v);
-    for (const key of ['items', 'additionalProperties', 'if', 'then', 'else']) if (s[key] !== undefined) check(s[key]);
+    for (const key of ['items', 'additionalProperties', 'if', 'then', 'else', 'not', 'contains']) if (s[key] !== undefined) check(s[key]);
     for (const key of ['anyOf', 'allOf']) if (s[key]) s[key].forEach(check);
   }
   check(root);
@@ -70,6 +72,7 @@ export function compileSchema(root) {
     if (s.enum && !s.enum.some(v => equal(v, value))) valid = fail('enum');
     if (s.anyOf && !s.anyOf.some(v => validate(v, value, path, [], depth + 1))) valid = fail('anyOf');
     if (s.allOf) for (const v of s.allOf) valid = validate(v, value, path, errors, depth + 1) && valid;
+    if (s.not !== undefined && validate(s.not, value, path, [], depth + 1)) valid = fail('not');
     if (s.if) {
       const branch = validate(s.if, value, path, [], depth + 1) ? s.then : s.else;
       if (branch !== undefined) valid = validate(branch, value, path, errors, depth + 1) && valid;
@@ -83,6 +86,11 @@ export function compileSchema(root) {
     }
     if (Array.isArray(value) && s.items !== undefined) {
       value.forEach((v, i) => { valid = validate(s.items, v, path+'/'+i, errors, depth+1) && valid; });
+    }
+    if (Array.isArray(value)) {
+      if (s.minItems !== undefined && value.length < s.minItems) valid = fail('minItems');
+      if (s.maxItems !== undefined && value.length > s.maxItems) valid = fail('maxItems');
+      if (s.contains !== undefined && !value.some(v => validate(s.contains, v, path, [], depth + 1))) valid = fail('contains');
     }
     if (typeof value === 'string') {
       const length = [...value].length;

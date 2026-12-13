@@ -5,6 +5,7 @@ New-Item -ItemType Directory -Path (Join-Path $PSScriptRoot 'schemas') -Force | 
 # Exact allowlist of non-secret schemas and model declarations. No full extraction.
 $specifications = @(
     @('Backend_plateforme_v2-main.zip', 'Backend_plateforme_v2-main/govern-v3/app/rgc/schemas/rgc-contract-0.1.0.schema.json', 'backend-v2-rgc-0.1.0.schema.json'),
+    @('Backend_plateforme_v2-main.zip', 'Backend_plateforme_v2-main/govern-v3/app/rgc/schemas/rgc-contract-0.3.0.schema.json', 'backend-v2-rgc-0.3.0.schema.json'),
     @('neomundi-runtime-measurement-main.zip', 'neomundi-runtime-measurement-main/schema/contract-v0.1.schema.json', 'runtime-contract-v0.1.schema.json'),
     @('neomundi-runtime-measurement-main.zip', 'neomundi-runtime-measurement-main/schema/contract-v0.2.schema.json', 'runtime-contract-v0.2.schema.json')
 )
@@ -41,4 +42,4 @@ try {
     }
 } finally { $archive.Dispose() }
 $declarations | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'schemas/backend-model-declarations.json') -Encoding UTF8
-Write-Output 'Three source schemas and model declaration index collected locally.'
+Write-Output 'Four source schemas and model declaration index collected locally.'
