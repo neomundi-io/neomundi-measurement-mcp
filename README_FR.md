@@ -6,17 +6,23 @@
 
 Lancez une mesure depuis un client MCP et consultez les signaux disponibles et leur provenance.
 
-[![Créer une clé API — 500 observations offertes](https://img.shields.io/static/v1?label=API&message=500%20observations%20offertes&color=1d4ed8&style=flat)](https://controltower.neomundi.io/welcome)
-
-[Choisir une installation](#choisir-son-parcours) · [Installer](#installer-et-comprendre) · [Vérifications](#validation-réelle-du-plugin)
+**[Essayer une première mesure](#essayer-une-première-mesure)** · [Autres modes d’installation](#choisir-son-parcours) · [Vérifications](#validation-réelle-du-plugin)
 
 </div>
+
+## Essayer une première mesure
+
+1. [Créez un compte NeoMundi](https://controltower.neomundi.io/welcome) et validez votre e-mail pour obtenir votre clé API.
+2. [Récupérez le paquet `.mcpb`](https://github.com/neomundi-io/neomundi-measurement-mcp/releases/tag/v0.3.0) dans les fichiers de la version publiée. Ouvrez-le dans un client compatible MCPB avec Node.js 24 ou plus récent, puis saisissez votre clé API NeoMundi lorsque le client la demande.
+3. Donnez à votre assistant un exemple à mesurer.
+
+> Mesure cette réponse d’IA avec NeoMundi. La question était « Quelle est la ville fédérale de la Suisse ? » et la réponse était « Berne est la ville fédérale de la Suisse. » Indique les signaux mesurés et explique pourquoi certains sont absents.
+
+Si la mesure vous a été utile, ajoutez une étoile au dépôt avec le bouton **Star** en haut de la page.
 
 L'interface MCP restitue les valeurs, les états `null` et la provenance renvoyés par le serveur ; la mesure et son interprétation restent distinctes.
 
 ---
-
-**Prochaine version : 0.3.0-rc.1.** Elle vérifie les contrats de réponse REST/SSE versionnés. **La correction API associée a été déployée et qualifiée le 2026-11-15** (révision `03e2b344`) : le contrat REST déclare désormais aussi si une observation a été enregistrée, et la parité entre les schémas déployés et les octets embarqués a été re-mesurée identique sur les deux documents. Le schéma REST embarqué suit ce déploiement ; le schéma SSE est inchangé. Cette condition pour la release finale est donc remplie — **le test réel ci-dessous concerne toujours la version 0.2.0**, et rien ici ne requalifie le plugin lui-même. [Contrats et étapes de livraison](docs/RESPONSE_CONTRACTS_FR.md).
 
 [![REST](https://img.shields.io/badge/API-REST-blue)](#choisir-son-parcours) [![SSE](https://img.shields.io/badge/API-SSE-blue)](#choisir-son-parcours) [![Plugin](https://img.shields.io/badge/plugin-local_pilote-orange)](#validation-réelle-du-plugin)
 
@@ -53,6 +59,10 @@ Le connecteur n'autorise ni ne bloque l'exécution d'un agent. Un transport réu
 
 ## Validation réelle du plugin
 
+Le [paquet MCPB publié](https://github.com/neomundi-io/neomundi-measurement-mcp/releases/tag/v0.3.0) porte la version **0.3.0**. La validation en conditions réelles décrite ci-dessous porte sur le **plugin local 0.2.0**.
+
+La mise à jour API déployée le 15 novembre 2026 (`03e2b344`) a ajouté au contrat REST un champ qui indique si l’observation a été enregistrée. Les deux schémas embarqués ont été comparés aux schémas déployés et sont identiques octet pour octet. [Contrats et étapes de livraison](docs/RESPONSE_CONTRACTS_FR.md).
+
 Le 26 octobre 2026, le plugin installé 0.2.0 a réalisé un REST diagnostique
 et une génération SSE courte contre l’API réelle. Les deux mesures déclarent
 **3 contrôles réussis sur 3**, sans erreur adaptateur. L’intégrité SSE
@@ -61,7 +71,6 @@ et une génération SSE courte contre l’API réelle. Les deux mesures déclare
 Le contrat complet reste non validé faute de métadonnées. Le serveur MCP
 hébergé n’a pas été mis à jour ou qualifié par ce test. Lire
 [les preuves et réserves](docs/MCP_PLUGIN_AUDIT.md) avant toute généralisation.
-La prochaine release est préparée avec un contrat vérifiable côté API et côté client.
 
 ## Installer depuis le registre MCP (paquet MCPB)
 
@@ -72,12 +81,7 @@ elle-même. Voir `LICENSE` et `NOTICE`.
 Inscrit au registre MCP officiel sous `io.github.neomundi-io/measurement`, comme
 paquet MCPB attaché aux releases GitHub de ce dépôt.
 
-1. [Créez un compte et validez votre e-mail](https://controltower.neomundi.io/welcome) pour obtenir votre clé API en
-   libre-service. L’essai inclut 500 observations offertes.
-2. Installez le paquet dans un client compatible MCPB. Il demande votre clé
-   NeoMundi, la garde masquée, et la transmet au serveur local par son
-   environnement.
-3. Demandez à votre assistant de mesurer une exécution avec NeoMundi.
+[Suivez le parcours de première mesure](#essayer-une-première-mesure) pour obtenir une clé API et installer le paquet. Le client conserve la clé masquée et la transmet au serveur local. L’essai inclut 500 observations offertes.
 
 Node.js 24 ou plus récent. Le paquet est construit depuis la même liste de
 fichiers auditée que le plugin local (`scripts/build-mcpb.mjs`) et publié par le
@@ -91,9 +95,7 @@ workflow manuel `publish-mcp-registry.yml`, qui exige une confirmation tapée.
 - [Configuration du serveur HTTP](runtime/README.md)
 - [Découvrir Station](https://github.com/neomundi-io/neomundi-station-public)
 
-Le plugin est une livraison pilote locale, pas une publication dans
-l’annuaire public. Le serveur hébergé n’est pas mis à jour par
-l’installation locale. La qualification de contrat de l’API déployée reste
+Le paquet du registre s’exécute localement. Un serveur MCP hébergé suit son propre cycle de mise à jour et de validation. La qualification de contrat de l’API déployée reste
 distincte : version de contrat absente et provenance de tokens inconnue
 ne sont pas inventées. Voir l’audit pour les preuves exécutées.
 
