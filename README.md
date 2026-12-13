@@ -6,19 +6,25 @@
 
 Run a measurement from an MCP client and inspect the available signals and their provenance.
 
-[![Get an API key — 500 free observations](https://img.shields.io/static/v1?label=API&message=500%20free%20observations&color=1d4ed8&style=flat)](https://controltower.neomundi.io/welcome)
-
 [![NeoMundi Measurement MCP on MCPRush](https://mcprush.com/badge/neomundi-measurement-mcp/compact.svg)](https://mcprush.com/to/neomundi-measurement-mcp?ref=badge) [![NeoMundi Measurement — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-neomundi-io-measurement?utm_source=badge)
 
-[Choose an installation](#choose-your-path) · [Install](#install-and-run) · [Verification record](#where-we-stand)
+**[Try your first measurement](#try-your-first-measurement)** · [Other installation options](#choose-your-path) · [Verification record](#where-we-stand)
 
 </div>
+
+## Try your first measurement
+
+1. [Create a NeoMundi account](https://controltower.neomundi.io/welcome) and verify your email to get your API key.
+2. [Get the `.mcpb` bundle](https://github.com/neomundi-io/neomundi-measurement-mcp/releases/tag/v0.3.0) from the release assets. Open it in an MCPB-compatible client with Node.js 24 or later, then enter your NeoMundi API key when prompted.
+3. Give your assistant an example to measure.
+
+> Measure this AI answer with NeoMundi. The question was “What is the federal city of Switzerland?” and the answer was “Bern is the federal city of Switzerland.” Show which signals were measured and why any are missing.
+
+If the measurement was useful, give this repository a star using the **Star** button at the top of the page.
 
 The MCP interface preserves server values, `null` states and provenance as returned; the measurement and its interpretation remain separate.
 
 ---
-
-**Next release: 0.3.0-rc.1.** Adds validation against versioned REST/SSE response schemas. **The backend companion change was deployed and qualified on 2026-11-15** (revision `03e2b344`): the REST contract now also declares whether an observation was recorded, and parity between the deployed schemas and the bundled bytes was re-measured as byte-identical on both documents. The bundled REST schema follows that deployment; the SSE schema is unchanged. That condition on a final release is therefore met — **the completed live test below still concerns 0.2.0**, and nothing here re-qualifies the plugin itself. [Response contracts and release steps](docs/RESPONSE_CONTRACTS.md).
 
 [![REST](https://img.shields.io/badge/API-REST-blue)](#choose-your-path) [![SSE](https://img.shields.io/badge/API-SSE-blue)](#choose-your-path) [![Plugin](https://img.shields.io/badge/plugin-local_pilot-orange)](#where-we-stand)
 
@@ -55,7 +61,9 @@ carry an incomplete measurement.
 
 ## Where we stand
 
-Last live-qualified plugin: **0.2.0 — pilot evaluation**. Current source: **0.3.0-rc.1**.
+The [published MCPB bundle](https://github.com/neomundi-io/neomundi-measurement-mcp/releases/tag/v0.3.0) is version **0.3.0**. The live qualification below concerns the **0.2.0 local plugin**.
+
+The API update deployed on 15 November 2026 (`03e2b344`) added a recorded-observation field to the REST contract. Both bundled schemas were checked against the deployed schemas and matched byte for byte. [Response contracts and release steps](docs/RESPONSE_CONTRACTS.md).
 
 **Live qualification completed on 26 October 2026:** one REST diagnostic and
 one bounded SSE generation through the installed local plugin reached the
@@ -89,11 +97,7 @@ API itself. See `LICENSE` and `NOTICE`.
 Listed in the official MCP registry as `io.github.neomundi-io/measurement`, as an
 MCPB bundle attached to this repository's GitHub releases.
 
-1. [Create an account and verify your email](https://controltower.neomundi.io/welcome) to get your API key in
-   self-service. The trial includes 500 free observations.
-2. Install the bundle in an MCPB-capable client. It asks for your NeoMundi key,
-   stores it masked, and passes it to the local server through its environment.
-3. Ask your assistant to measure an execution with NeoMundi.
+[Follow the first-measurement guide](#try-your-first-measurement) to get an API key and install the bundle. The client stores the key masked and passes it to the local server. The trial includes 500 free observations.
 
 Requires Node.js 24 or later. The bundle is built from the same audited file
 list as the local plugin (`scripts/build-mcpb.mjs`) and published by the manual,
