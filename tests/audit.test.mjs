@@ -29,7 +29,7 @@ test('0.1.0 does not identify a unique contract', () => {
   assert.equal(defs(r1).RgcObservedSignals.properties.signal_status, undefined);
 });
 
-test('backend RGC 0.3.0 differs from 0.1.0 only by version and the undeclared-model literal', () => {
+test('backend RGC 0.3.0 differs from 0.1.0 only by version, its description and the undeclared-model literal', () => {
   // API-MODEL-IDENTITE-01: an undeclared model is "undeclared", no longer "local".
   // No key added or removed, no measured value changed.
   const model = (schema) => defs(schema).RgcIdentity.properties.model;
@@ -40,6 +40,9 @@ test('backend RGC 0.3.0 differs from 0.1.0 only by version and the undeclared-mo
   const normalized = structuredClone(b3);
   normalized.$id = b.$id;
   normalized.version = b.version;
+  // 0.3.0 also stops calling itself "RGC v0.1" in its top-level description.
+  assert.equal(b3.description, 'Full RGC contract -- its version is `identity.schema_version`.');
+  normalized.description = b.description;
   defs(normalized).RgcIdentity.properties.schema_version.const = '0.1.0';
   defs(normalized).RgcIdentity.properties.model = model(b);
   assert.deepEqual(normalized, b);

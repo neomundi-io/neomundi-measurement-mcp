@@ -9,7 +9,8 @@
         "archive":  "Backend_plateforme_v2-main.zip",
         "entry":  "Backend_plateforme_v2-main/govern-v3/app/rgc/schemas/rgc-contract-0.3.0.schema.json",
         "copy":  "schemas/backend-v2-rgc-0.3.0.schema.json",
-        "sha256":  "e311168dd1e803996097fa8b535470e4bc1e9cfc7e0f03349d804ee91e95b940"
+        "sha256":  "473d6ef10d4cf4552191677501e9eb70a02139a460cf6abd8c2551748e792051",
+        "source_commit":  "Backend_plateforme_v2 11f750fadc4544de92c7627cead7e8c2c153c4e5 (PR #115, not yet merged)"
     },
     {
         "archive":  "neomundi-runtime-measurement-main.zip",

@@ -62,7 +62,7 @@ test('a 0.3.0 contract for an undeclared model is validated against the 0.3.0 sc
   assert.equal(result.status, 'validated');
   assert.equal(result.schema_version, '0.3.0');
   assert.equal(result.schema_id, 'https://schemas.neomundi.io/rgc/0.3.0/contract.schema.json');
-  assert.equal(result.schema_sha256, 'e311168dd1e803996097fa8b535470e4bc1e9cfc7e0f03349d804ee91e95b940');
+  assert.equal(result.schema_sha256, '473d6ef10d4cf4552191677501e9eb70a02139a460cf6abd8c2551748e792051');
   assert.equal(JSON.stringify(payload), before);
   assert.equal(rgcContract(contract('0.3.0', 'model-0123456789ab')).status, 'validated');
 });

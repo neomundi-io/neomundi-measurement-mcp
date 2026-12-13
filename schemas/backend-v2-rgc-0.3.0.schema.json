@@ -3344,7 +3344,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "Full RGC v0.1 contract.",
+  "description": "Full RGC contract -- its version is `identity.schema_version`.",
   "properties": {
     "identity": {
       "$ref": "#/$defs/RgcIdentity"
