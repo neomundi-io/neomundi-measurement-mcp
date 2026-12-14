@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "neomundi-measurement",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Measure an existing AI execution or receive generation and measurements through NeoMundi REST/SSE.",
   "author": {
     "name": "Neomundi Recherche",
