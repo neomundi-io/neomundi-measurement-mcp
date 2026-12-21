@@ -6,6 +6,8 @@
 
 Mesurez n’importe quelle réponse d’IA depuis votre client MCP et consultez chaque signal, son statut et sa provenance.
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-neomundi-io-neomundi-measurement-mcp-b80f4f00/badge.svg)](https://www.tensorblock.co/mcp/servers/github-neomundi-io-neomundi-measurement-mcp-b80f4f00)
+
 [![NeoMundi Measurement MCP on MCPRush](https://mcprush.com/badge/neomundi-measurement-mcp/compact.svg)](https://mcprush.com/to/neomundi-measurement-mcp?ref=badge) [![NeoMundi Measurement — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-neomundi-io-measurement?utm_source=badge)
 
 **[Essayer une première mesure](#essayer-une-première-mesure)** · [Choisir son parcours](#choisir-son-parcours) · [Éprouvé contre l’API réelle](#éprouvé-contre-lapi-réelle)
