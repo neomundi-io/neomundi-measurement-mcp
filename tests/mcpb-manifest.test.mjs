@@ -48,11 +48,20 @@ test('Node 24 is declared, because the adapter fails outright below it', () => {
   assert.equal(mcpbManifest().compatibility.runtimes.node, '>=24.0.0');
 });
 
-test('runtime/package.json, the manifest and server.json carry one version', () => {
+test('all connector manifests and the release URL carry one version', () => {
+  for (const file of ['package.json', 'plugin.json', '.codex-plugin/plugin.json']) {
+    const manifest = JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
+    assert.equal(manifest.version, runtimePackage.version, file);
+  }
   assert.equal(mcpbManifest().version, runtimePackage.version);
   assert.equal(server.version, runtimePackage.version);
   const expected = `https://github.com/neomundi-io/neomundi-measurement-mcp/releases/download/v${runtimePackage.version}/neomundi-measurement-mcp-${runtimePackage.version}.mcpb`;
   assert.equal(server.packages[0].identifier, expected);
+});
+
+test('the registry template never advertises a placeholder or a previous bundle digest', () => {
+  // The manual publish job adds this field from the exact packed MCPB.
+  assert.ok(!Object.hasOwn(server.packages[0], 'fileSha256'));
 });
 
 test('server.json stays inside the registry limits and namespace', () => {

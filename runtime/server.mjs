@@ -1,4 +1,5 @@
 import http from 'node:http';
+import runtimePackage from './package.json' with { type: 'json' };
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { loadConfiguration } from './config.mjs';
@@ -231,7 +232,7 @@ export function createMcpServer({ config, oauth = { enabled: false }, registryRe
         // one. It is read-only and static: no subscriptions, no change
         // notifications, and the only resource is the card document itself.
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false, subscribe: false } },
-        serverInfo: { name: 'neomundi-measurement-mcp', version: '0.3.0' },
+        serverInfo: { name: runtimePackage.name, version: runtimePackage.version },
         instructions: 'NeoMundi supplies raw measurements and metrological context. Preserve all states and null. No measurement grants execution permission or constitutes a compliance, safety, assurance or governance decision. API errors are transport errors, not measurement classifications.',
       }, { 'Mcp-Session-Id': newId });
       return;

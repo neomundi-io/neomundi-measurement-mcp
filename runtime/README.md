@@ -1,4 +1,4 @@
-> **0.3.0-rc.1:** versioned response-contract validation is described in [the contract guide](../docs/RESPONSE_CONTRACTS.md). Final hosted qualification is pending.
+> Le [guide des contrats](../docs/RESPONSE_CONTRACTS_FR.md) décrit le contrôle local des réponses 3.8.0. Les observations hébergées plus anciennes gardent leur portée initiale.
 
 > **0.2.0 update:** this page retains the HTTP configuration and historical
 > evidence. A local stdio/plugin entry is now available; read
@@ -184,15 +184,15 @@ Une entrée n'est admise qu'à partir de la **déclaration de comparabilité pub
 | `unchanged_by_the_bump` | ce que l'incrément de version **ne corrige pas**, pour qu'il ne soit jamais lu comme le corrigeant |
 | `evidence` | où cela a été lu : la plage de commits et les fichiers porteurs. Preuve **de dépôt**, jamais l'observation d'un déploiement en marche |
 
-**Une seule entrée existe aujourd'hui : `3.3.1`.** Sur REST, les deux versions sont déclarées identiques par le verrou de surface de mesure du backend. Sur SSE, les règles de trajectoire `R1/R2/R3` ont changé : une observation laissée en `ALLOW` par les signaux mesurés, dont le profil était `DROP` ou `OSCILLATING` à partir de points **non mesurés**, est décidée différemment. L'invariance au découpage n'est corrigée **ni** sous 3.3.0 **ni** sous 3.3.1.
+**3.3.0 et 3.3.1.** Sur REST, les deux versions sont déclarées identiques par le verrou de surface de mesure du backend. Sur SSE, les règles de trajectoire `R1/R2/R3` ont changé : une observation laissée en `ALLOW` par les signaux mesurés, dont le profil était `DROP` ou `OSCILLATING` à partir de points **non mesurés**, est décidée différemment. L'invariance au découpage n'est corrigée **ni** sous 3.3.0 **ni** sous 3.3.1.
 
-⚠ **Le transport dont la décision peut changer est aussi celui où aucune version n'est publiée** (ML-003). Sur SSE, `agreement` vaut `not_declared` et `divergence_scope` reste `null` : le connecteur ne peut pas dire quelle version a produit la décision qu'il relaie. C'est énoncé, pas corrigé.
+**3.3.0 et 3.8.0.** Les deux transports portent `may_differ`. Conservez les séries séparément. La vérification locale des schémas 1.0 établit la compatibilité des réponses testées. La [portée du contrôle](../docs/RESPONSE_CONTRACTS_FR.md) détaille les changements d’évaluateurs et de trajectoire.
 
 `declared_unusable` couvre un champ présent dont la valeur n'est pas une chaîne non vide — un nombre, par exemple. Il n'est **pas** converti : fabriquer `"3.3"` depuis `3.3` inventerait une déclaration que le serveur n'a pas faite. La valeur d'origine reste intacte sous `response.audit`.
 
-`not_declared` est le cas **attendu sur le chemin SSE** : l'événement nommé `done` observé depuis la passerelle ne porte aucun bloc `audit`, donc aucune version n'y est publiée. C'est une absence du contrat amont, pas une défaillance du connecteur.
+`not_declared` reste le résultat des anciens flux SSE sans bloc `audit` dans `done` (ML-003). Le contrat SSE 1.0 demande ce bloc dans l’événement final. Un événement intermédiaire ne remplace jamais une version manquante.
 
-Ce champ est rapporté **à côté de `validation`, jamais dedans** : la signification publiée des trois états de `validation` est inchangée, et un accord de version n'est pas un verdict de conformité de contrat. De même, l'alias `contract_version` garde son sens propre — copie verbatim d'un `contract_version` **racine** — et n'est pas alimenté par le bloc `audit`. Aucune révision backend inspectée n'émet ce champ racine ; lire l'un ne remplace pas l'autre.
+Ce champ est rapporté **à côté de `validation`, jamais dedans** : la signification publiée des trois états de `validation` est inchangée, et un accord de version n'est pas un verdict de conformité de contrat. De même, l'alias `contract_version` garde son sens propre — copie verbatim d'un `contract_version` **racine** — et n'est pas alimenté par le bloc `audit`. Les contrats 1.0 portent les deux informations.
 
 ### Vérification contre une instance locale
 
@@ -255,7 +255,7 @@ Non-mutation | la moindre modification de `response` |
 
 **Correspondance champ → source.** Elle est publiée **dans la projection elle-même**, sous `field_sources`, pour qu'un lecteur remonte toujours à la valeur brute sans consulter ce README — et pour qu'un sous-ensemble soit déclaré comme tel : `evaluators` porte `evaluator`, `model_used`, `status` et `reason`, et le dossier complet reste dans `response.evaluators[<signal>]`.
 
-**Limites, énoncées plutôt que corrigées.** La projection est **spécifique au chemin REST** : sur SSE, l'événement `done` ne publie ni bloc `audit` ni la plupart de ces chemins, donc la plupart des champs y valent `null` — c'est une absence du contrat amont (ML-003), pas une défaillance. Elle ne couvre pas `rag_grounding`, `density`, `esi` ni `baseline` autrement que par les chemins d'agrégats que l'aide de lecture surveille déjà. Voir **ML-013**.
+**Limites, énoncées plutôt que corrigées.** La projection est **spécifique au chemin REST** : sur SSE, les chemins REST absents du `done` restent à `null`, même si le flux déclare un bloc `audit`. Elle ne couvre pas `rag_grounding`, `density`, `esi` ni `baseline` autrement que par les chemins d'agrégats que l'aide de lecture surveille déjà. Voir **ML-013**.
 
 ### Aide de lecture pour l'agent
 
@@ -531,11 +531,11 @@ Le chemin `generation` fonctionne et a été observé en réel une fois. Il port
 
 **BL-002 — la décision dépend du découpage réseau.** Les fenêtres de mesure intermédiaires se déclenchent tous les N **chunks**, pas tous les N tokens ni caractères. Le même texte livré en 100 fragments produit 5 fenêtres ; livré en 15 fragments, aucune. La série `delta_g`, sa variation totale, son profil et donc les règles qui peuvent transformer un `ALLOW` en `FLAG` varient avec cette fragmentation. **Tant que BL-002 est ouverte, aucune mesure SSE ne doit fonder une affirmation chiffrée, une publication ou une comparaison entre modèles.** Le chemin REST n'est pas concerné.
 
-**Aucune version de mesure n'est publiée.** L'événement nommé `done` observé depuis la passerelle ne porte **aucun bloc `audit`**. `measurement_reference.agreement` y vaut donc toujours `not_declared` — une absence du contrat amont, pas une défaillance du connecteur. Une mesure SSE n'est par conséquent **pas rattachable à une révision**, et n'est pas comparable à une mesure REST.
+**Version de mesure.** Les anciennes observations SSE sans bloc `audit` restent en `not_declared`. Le `done` 1.0 déclare `audit.measurement_version`. La comparaison avec la référence historique reste indépendante de la validité du schéma.
 
-**La forme du `done` SSE diffère de celle de `/v1/govern`.** Le `done` observé est plat (`decision`, `stability_score`, `r_score`, `regime`, `total_tokens`, `delta_g`, `moderation`, `hallucination`…) là où la réponse REST est structurée en blocs (`governance`, `quality`, `metrics`, `baseline`, `audit`, `esi`…). Ce sont **deux contrats différents**. Aucun schéma amont ne fait autorité pour le SSE, et l'aide de lecture, construite sur les chemins REST, n'y produit donc presque aucune entrée.
+**La forme du `done` SSE diffère de celle de `/v1/govern`.** Le `done` observé est plat (`decision`, `stability_score`, `r_score`, `regime`, `total_tokens`, `delta_g`, `moderation`, `hallucination`…) là où la réponse REST est structurée en blocs (`governance`, `quality`, `metrics`, `baseline`, `audit`, `esi`…). Ce sont **deux contrats différents**. Le schéma SSE 1.0 décrit la charge de `done`. L’aide de lecture suit les chemins REST disponibles.
 
-**Aucune charge SSE enregistrée n'existe.** Les 11 enregistrements réels portent sur REST. Le SSE reste adossé à la fixture historique [`LIVE_API_RESULT.json`](LIVE_API_RESULT.json) et à des charges écrites à la main : son cadrage est reconstruit, ce n'est pas une capture exacte des octets amont.
+**Périmètre historique.** Les 11 enregistrements de référence portent sur REST. Le contrôle SSE initial était adossé à la fixture historique [`LIVE_API_RESULT.json`](LIVE_API_RESULT.json) et à des charges écrites à la main : son cadrage est reconstruit, ce n'est pas une capture exacte des octets amont.
 
 **`[DONE]` sans `done` nommé laisse `response` à `null`.** Le connecteur ne devine pas quel événement serait une mesure finale. Les données restent dans `sse.events`.
 
