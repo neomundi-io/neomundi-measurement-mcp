@@ -57,7 +57,7 @@ COPY assets/ ./assets/
 COPY docs/ ./docs/
 COPY .codex-plugin/ ./.codex-plugin/
 COPY .agents/ ./.agents/
-COPY plugin.json mcp.json .mcp.json README.md README_FR.md ./
+COPY plugin.json mcp.json .mcp.json README.md README_FR.md server.json LICENSE NOTICE ./
 
 # The published terms and their fingerprint registry. Not used by the running
 # server either, and copied for exactly the same reason as the block above:

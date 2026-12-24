@@ -93,7 +93,7 @@ test('a JSON response carries the reference, and the payload is left intact', as
   assert.equal(result.contract_version, null);
 });
 
-test('the SSE done event declares no version, and that is not an error', async () => {
+test('a legacy SSE done event declares no version, and that is not an error', async () => {
   // Observed on the gateway: the named done event carries no audit block, so
   // no version is published on that path. An absence in the upstream contract
   // must read as not_declared, not as agreement and not as a failure.

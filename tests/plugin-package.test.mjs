@@ -9,6 +9,10 @@ import { buildPlugin, PLUGIN_FILES } from '../scripts/build-plugin.mjs';
 test('plugin package includes its executable and schemas, excludes captures, and refuses overwriting', () => {
   const output = join(mkdtempSync(join(tmpdir(), 'neomundi-package-test-')), 'plugin');
   buildPlugin(output);
+  const { version } = JSON.parse(readFileSync(join(output, 'runtime/package.json')));
+  for (const file of ['README.md', 'README_FR.md']) {
+    assert.ok(readFileSync(join(output, file), 'utf8').split('\n')[0].endsWith(' ' + version), file);
+  }
   assert.ok(!readdirSync(output).includes('tests'));
   assert.ok(!readdirSync(join(output, 'runtime')).includes('LIVE_API_RESULT.json'));
   assert.ok(PLUGIN_FILES.includes('runtime/stdio.mjs'));

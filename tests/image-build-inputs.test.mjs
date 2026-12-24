@@ -68,6 +68,9 @@ test('every source directory of the repository reaches the image', { skip: exist
 
   // The two that have actually bitten, named so a reader sees the shape of
   // the failure rather than only the rule.
+  for (const input of ['server.json', 'LICENSE', 'NOTICE']) {
+    assert.ok(copied.has(input), input + ' is required by the MCPB manifest and packaging tests');
+  }
   assert.ok(copied.has('legal'), 'legal/ holds cgu-versions.json, which tests/cgu-versions.test.mjs reads');
   assert.ok(copied.has('scripts'), 'scripts/ holds the package builder that tests/plugin-package.test.mjs runs');
   assert.ok(copied.has('schemas'), 'schemas/ holds the archived source schemas that tests/audit.test.mjs hashes');

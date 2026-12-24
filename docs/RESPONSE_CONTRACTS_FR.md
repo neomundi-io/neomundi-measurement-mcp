@@ -2,9 +2,34 @@
 
 [Français](RESPONSE_CONTRACTS_FR.md) · [English](RESPONSE_CONTRACTS.md)
 
-La version **0.3.0-rc.1** prépare une release avec un contrat vérifiable.
-Les appels réels réussis de 0.2.0 restent des preuves de transport et d'intégrité ;
-ils ne prouvent pas des métadonnées que le serveur n'avait pas encore émises.
+## Mesure 3.8.0 et référence historique 3.3.0
+
+Le connecteur conserve la référence 3.3.0 établie sur 11 réponses REST
+historiques. Une réponse 3.8.0 peut respecter le schéma REST ou SSE 1.0 et
+afficher `measurement_reference.agreement = divergent`. Les champs `rest` et
+`sse` de `divergence_scope` valent tous deux `may_differ`. Conservez les séries
+séparément. Une version inconnue reste sans portée documentée. Une version
+absente donne `not_declared` et une valeur nulle donne `declared_unusable`.
+
+Le backend détaille ces changements dans ses déclarations de comparabilité
+pour les révisions `68d6057..45dca02`.
+
+- En 3.4.0, les moteurs de cohérence et de modération ont changé. Pour une
+  même entrée, les valeurs de cohérence et de risque peuvent donc varier.
+  Vérifiez la provenance des évaluateurs.
+- En 3.7.0, la projection signée peut retirer un agrégat faute de mesure
+  sous-jacente. Conservez la valeur nulle et la raison de son absence.
+- En 3.8.0, les fenêtres SSE qui réutilisent les mêmes lectures de cohérence
+  et de modération comptent pour une seule observation dans la trajectoire
+  de décision. La série publiée et la série mesurée peuvent différer en taille
+  et en profil. Le schéma 1.0 couvre uniquement la charge finale `done`.
+
+À la racine du dépôt, lancez `node --test runtime/tests/qualification-380.test.mjs`.
+Les exemples synthétiques couvrent les mesures REST complètes ou sans tentative,
+les flux SSE courts et longs et les déclarations invalides. Les empreintes des
+schémas ci-dessous concordent aussi avec la révision 3.8.0. Ces contrôles locaux
+ne permettent de conclure ni sur le service hébergé ni sur l’équivalence des
+mesures. Les appels hébergés en 0.2.0 restent des preuves de transport.
 
 ## Ce que déclare le serveur
 

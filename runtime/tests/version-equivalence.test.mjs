@@ -119,12 +119,10 @@ test('a JSON call against a 3.3.1 instance publishes the scope, and stays schema
   assert.equal(matches(outputSchema, output), true);
 });
 
-test('the SSE done event declares no version, so no scope is attached there either', async () => {
+test('a legacy SSE done event declares no version, so no scope is attached there either', async () => {
   const mock = apiMock(sseReply('event: done\ndata: {"decision":"ALLOW"}\n\n'));
   const output = await measureExecution(generation(), { config: testConfig(), fetchImpl: mock.fetch });
-  // ML-003: the streaming contract publishes no version at all, so the one
-  // transport whose DECISION the bump can change is also the one where this
-  // connector cannot tell which version produced it. Stated, not patched.
+  // ML-003: the historical payload has no audit block. Never infer one.
   assert.equal(output.measurement_reference.agreement, AGREEMENT.NOT_DECLARED);
   assert.equal(output.measurement_reference.divergence_scope, null);
   assert.equal(matches(outputSchema, output), true);

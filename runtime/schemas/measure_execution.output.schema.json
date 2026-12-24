@@ -97,7 +97,7 @@
             "declared_unusable",
             "not_declared"
           ],
-          "description": "match: equal. divergent: a different version was declared. declared_unusable: the field exists but is not a nonempty string. not_declared: absent, which is the expected case on SSE, whose named done event carries no audit block."
+          "description": "match: equal. divergent: a different version was declared. declared_unusable: the field exists but is not a nonempty string. not_declared: absent, including legacy SSE done events without an audit block."
         },
         "version_path": {
           "type": [

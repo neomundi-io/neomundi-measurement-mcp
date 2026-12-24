@@ -15,7 +15,7 @@ Measure any AI answer from your MCP client and see every signal, its status and 
 ## Try your first measurement
 
 1. [Create a NeoMundi account](https://controltower.neomundi.io/welcome) and verify your email to get your API key. The trial includes 500 free observations.
-2. [Get the `.mcpb` bundle](https://github.com/neomundi-io/neomundi-measurement-mcp/releases/tag/v0.3.0) from the release assets. Open it in an MCPB-compatible client with Node.js 24 or later, then enter your NeoMundi API key when prompted. The client stores the key masked and passes it to the local server.
+2. [Get the `.mcpb` bundle](https://github.com/neomundi-io/neomundi-measurement-mcp/releases/latest) from the release assets. Open it in an MCPB-compatible client with Node.js 24 or later, then enter your NeoMundi API key when prompted. The client stores the key masked and passes it to the local server.
 3. Give your assistant an example to measure.
 
 > Measure this AI answer with NeoMundi. The question was “What is the federal city of Switzerland?” and the answer was “Bern is the federal city of Switzerland.” Show which signals were measured and why any are missing.

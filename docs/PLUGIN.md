@@ -2,7 +2,7 @@
 
 [English](PLUGIN.md) · [Français](PLUGIN_FR.md)
 
-Local pilot plugin 0.3.0-rc.1. Requires Node.js 24+. It includes an MCP server
+The local plugin requires Node.js 24+. It includes an MCP server
 and usage skill, not a model, credentials, provider account or public-directory
 listing. No licence decision or additional reuse grant is made here.
 

@@ -15,7 +15,7 @@ Mesurez n’importe quelle réponse d’IA depuis votre client MCP et consultez 
 ## Essayer une première mesure
 
 1. [Créez un compte NeoMundi](https://controltower.neomundi.io/welcome) et validez votre e-mail pour obtenir votre clé API. L’essai inclut 500 observations offertes.
-2. [Récupérez le paquet `.mcpb`](https://github.com/neomundi-io/neomundi-measurement-mcp/releases/tag/v0.3.0) dans les fichiers de la version publiée. Ouvrez-le dans un client compatible MCPB avec Node.js 24 ou plus récent, puis saisissez votre clé API NeoMundi lorsque le client la demande. Le client conserve la clé masquée et la transmet au serveur local.
+2. [Récupérez le paquet `.mcpb`](https://github.com/neomundi-io/neomundi-measurement-mcp/releases/latest) dans les fichiers de la version publiée. Ouvrez-le dans un client compatible MCPB avec Node.js 24 ou plus récent, puis saisissez votre clé API NeoMundi lorsque le client la demande. Le client conserve la clé masquée et la transmet au serveur local.
 3. Donnez à votre assistant un exemple à mesurer.
 
 > Mesure cette réponse d’IA avec NeoMundi. La question était « Quelle est la ville fédérale de la Suisse ? » et la réponse était « Berne est la ville fédérale de la Suisse. » Indique les signaux mesurés et explique pourquoi certains sont absents.

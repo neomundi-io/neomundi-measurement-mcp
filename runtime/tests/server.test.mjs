@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import runtimePackage from '../package.json' with { type: 'json' };
 import { createMcpServer } from '../server.mjs';
 import { AgentMcpClient } from '../examples/agent-client.mjs';
 import { execution, generation, jsonReply, sseReply, syntheticMeasurement, testConfig, view } from './helpers.mjs';
@@ -11,7 +12,8 @@ async function start(t, fetchImpl = async () => jsonReply('{}'), overrides = {})
   const endpoint = await app.listen(0);
   t.after(() => app.close());
   const client = new AgentMcpClient({ endpoint, apiKey: config.mcpKey });
-  await client.connect();
+  const { serverInfo } = await client.connect();
+  assert.deepEqual(view(serverInfo), { name: runtimePackage.name, version: runtimePackage.version });
   return { config, app, endpoint, client };
 }
 const post = (endpoint, body, headers) => fetch(endpoint, {

@@ -31,8 +31,8 @@ export const BACKEND_REFERENCE = Object.freeze({
  * `audit.measurement_version` is the field the backend itself stamps a
  * measurement row with. The envelope's separate `contract_version` alias keeps
  * its own, unchanged meaning: a verbatim copy of a TOP-LEVEL contract_version.
- * No backend revision inspected so far emits that top-level field, and the two
- * are never conflated — reading one is not a substitute for the other.
+ * The REST and SSE 1.0 contracts declare both. Legacy payloads may lack
+ * either, so neither field is a substitute for the other.
  */
 export const VERSION_PATH = 'audit.measurement_version';
 
@@ -74,7 +74,7 @@ export const AGREEMENT = Object.freeze({
  */
 export const VERSION_EQUIVALENCE = Object.freeze({
   '3.3.1': Object.freeze({
-    expected_measurement_version: BACKEND_REFERENCE.measurement_version,
+    expected_measurement_version: '3.3.0',
     received_measurement_version: '3.3.1',
     // Per transport, because that is the granularity at which this bump differs.
     rest: 'identical',
@@ -82,6 +82,17 @@ export const VERSION_EQUIVALENCE = Object.freeze({
     summary: 'On the REST path the two versions are declared identical, so a series may be continued across them. On the streaming path the trajectory rules R1/R2/R3 changed: under 3.3.0 a window computed before the background judges answered could produce a published FLAG from unmeasured points, and under 3.3.1 those rules read only measured points plus the final one. A streaming observation left at ALLOW by the measured signals whose profile was DROP or OSCILLATING from unmeasured points is therefore decided differently. The published trajectory itself is unchanged.',
     unchanged_by_the_bump: 'Slicing invariance. The published series, profile and total variation still vary with the network framing under both versions, and a real drift visible only on a stream too coarsely sliced to produce a measured window is observable under neither.',
     evidence: 'Backend commit range 68d6057..aeff13c. The measurement surface lock (govern-v3/tests/golden/measurement_surface_lock.json) moves the version string and nothing else; govern-v3/app/models/ is byte-identical across the range; the comparability statement is in govern-v3/app/config.py beside MEASUREMENT_VERSION. Read from the repository, not from any running deployment.',
+  }),
+  // Keep the attested pair literal. Moving BACKEND_REFERENCE must withhold
+  // both entries until a new comparison is established against the new pin.
+  '3.8.0': Object.freeze({
+    expected_measurement_version: '3.3.0',
+    received_measurement_version: '3.8.0',
+    rest: 'may_differ',
+    sse: 'may_differ',
+    summary: 'Do not combine 3.3.0 and 3.8.0 measurements in one series. The coherence and moderation evaluators changed in 3.4.0. On streams, 3.8.0 counts repeated use of the same coherence and moderation readings once in the decision trajectory.',
+    unchanged_by_the_bump: 'The 3.7.0 to 3.8.0 change preserves the published series and scoring formulas. This does not establish equivalence with 3.3.0. Check evaluator provenance as well as the declared version.',
+    evidence: 'Backend 68d6057..45dca02, comparability statements beside MEASUREMENT_VERSION. The REST and SSE 1.0 schemas describe response structure only.',
   }),
 });
 
@@ -110,10 +121,8 @@ const usableString = (value) => typeof value === 'string' && value.trim() !== ''
  * server did not make. The original value stays visible, untouched, under
  * `response.audit`.
  *
- * `not_declared` is the expected outcome on the SSE path: the named `done`
- * event observed from the gateway carries no audit block, so no version is
- * published there at all. That is an absence in the upstream contract, not a
- * failure of this connector.
+ * Legacy SSE streams without an audit block remain `not_declared`. For
+ * SSE 1.0 only the named `done` event can declare the measurement version.
  */
 export function measurementReference(response) {
   const reference = {

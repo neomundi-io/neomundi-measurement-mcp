@@ -3,6 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
+import runtimePackage from '../runtime/package.json' with { type: 'json' };
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const PLUGIN_FILES = Object.freeze([
@@ -43,8 +44,8 @@ export function buildPlugin(destination) {
     if (p === 'README_FR.md' || p === 'README.md') {
       const french = p === 'README_FR.md';
       writeFileSync(target, french
-        ? '# NeoMundi Measurement — plugin local 0.3.0\n\n[Français](README_FR.md) · [English](README.md)\n\n[Installation et usage](docs/PLUGIN_FR.md) · [Audit et limites](docs/MCP_PLUGIN_AUDIT.md)\n\nNode.js 24+. REST et SSE via MCP stdio. Les clés doivent être provisionnées dans l’environnement du client. Aucun appel API au démarrage. Une mesure ne donne aucune autorisation d’exécution. Qualification hébergée distincte.\n\n[Documentation complète](https://github.com/neomundi-io/neomundi-measurement-mcp)\n'
-        : '# NeoMundi Measurement — local plugin 0.3.0\n\n[English](README.md) · [Français](README_FR.md)\n\n[Install and use](docs/PLUGIN.md) · [Audit and limits](docs/MCP_PLUGIN_AUDIT.md)\n\nRequires Node.js 24+. REST and SSE through MCP stdio. Provision credentials in the client environment. No startup API call. Measurements grant no execution permission. Hosted qualification remains separate.\n\n[Full repository documentation](https://github.com/neomundi-io/neomundi-measurement-mcp)\n');
+        ? '# NeoMundi Measurement — plugin local ' + runtimePackage.version + '\n\n[Français](README_FR.md) · [English](README.md)\n\n[Installation et usage](docs/PLUGIN_FR.md) · [Audit et limites](docs/MCP_PLUGIN_AUDIT.md)\n\nNode.js 24+. REST et SSE via MCP stdio. Les clés doivent être provisionnées dans l’environnement du client. Aucun appel API au démarrage. Une mesure ne donne aucune autorisation d’exécution. Qualification hébergée distincte.\n\n[Documentation complète](https://github.com/neomundi-io/neomundi-measurement-mcp)\n'
+        : '# NeoMundi Measurement — local plugin ' + runtimePackage.version + '\n\n[English](README.md) · [Français](README_FR.md)\n\n[Install and use](docs/PLUGIN.md) · [Audit and limits](docs/MCP_PLUGIN_AUDIT.md)\n\nRequires Node.js 24+. REST and SSE through MCP stdio. Provision credentials in the client environment. No startup API call. Measurements grant no execution permission. Hosted qualification remains separate.\n\n[Full repository documentation](https://github.com/neomundi-io/neomundi-measurement-mcp)\n');
     }
     hashes.push(`${createHash('sha256').update(readFileSync(target)).digest('hex')}  ${p}`);
   }

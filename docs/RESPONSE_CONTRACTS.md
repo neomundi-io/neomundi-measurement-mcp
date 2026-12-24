@@ -2,9 +2,33 @@
 
 [English](RESPONSE_CONTRACTS.md) · [Français](RESPONSE_CONTRACTS_FR.md)
 
-**0.3.0-rc.1** prepares a release with verifiable response contracts.
-The successful 0.2.0 hosted calls remain evidence of transport and SSE integrity;
-they cannot prove metadata the server did not emit at that time.
+## Measurement 3.8.0 and the historical 3.3.0 reference
+
+The connector keeps the 3.3.0 reference established by 11 historical REST
+responses. A 3.8.0 response can satisfy the REST or SSE 1.0 schema and still
+report `measurement_reference.agreement = divergent`. Both entries in
+`divergence_scope` (`rest` and `sse`) say `may_differ`. Keep the series
+separate. An unknown version has no scope. A missing version stays
+`not_declared` and an explicit null stays `declared_unusable`.
+
+The backend documents these changes in its comparability statements for
+revisions `68d6057..45dca02`.
+
+- In 3.4.0, different embedding and moderation engines can produce different
+  coherence and risk values for the same input. Check evaluator provenance.
+- In 3.7.0, a signed projection can withhold an aggregate when the underlying
+  measurement is missing. Preserve null and the reason for the absence.
+- In 3.8.0, SSE windows that reuse the same coherence and moderation readings
+  contribute one observation to the decision trajectory. The published series
+  and the measured series can have different lengths and profiles. The 1.0
+  schema covers the final `done` payload, not the intermediate events.
+
+Run `node --test runtime/tests/qualification-380.test.mjs` from the source
+checkout. The examples use synthetic data for complete and unattempted REST
+measurements, short and long SSE streams, and malformed declarations. The schema
+hashes below also match the 3.8.0 revision. These checks cover local handling
+of responses. They do not qualify a hosted deployment or establish scientific
+equivalence. The earlier hosted 0.2.0 calls remain transport evidence only.
 
 ## What the server declares
 
