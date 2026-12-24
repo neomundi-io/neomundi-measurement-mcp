@@ -1,36 +1,35 @@
-<div align="center">
-
 [![English](https://img.shields.io/badge/EN-English-2563eb?style=flat-square)](README.md) · [![Français](https://img.shields.io/badge/FR-Fran%C3%A7ais-2563eb?style=flat-square)](README_FR.md)
 
 # NeoMundi Measurement for AI Agents
 
-Measure any AI answer from your MCP client and see every signal, its status and its provenance.
-
-[![NeoMundi Measurement MCP on MCPRush](https://mcprush.com/badge/neomundi-measurement-mcp/compact.svg)](https://mcprush.com/to/neomundi-measurement-mcp?ref=badge) [![NeoMundi Measurement — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-neomundi-io-measurement?utm_source=badge)
-
-**[Try your first measurement](#try-your-first-measurement)** · [Choose your path](#choose-your-path) · [Proven against the live API](#proven-against-the-live-api)
-
-</div>
-
-## Try your first measurement
-
-1. [Create a NeoMundi account](https://controltower.neomundi.io/welcome) and verify your email to get your API key. The trial includes 500 free observations.
-2. [Get the `.mcpb` bundle](https://github.com/neomundi-io/neomundi-measurement-mcp/releases/latest) from the release assets. Open it in an MCPB-compatible client with Node.js 24 or later, then enter your NeoMundi API key when prompted. The client stores the key masked and passes it to the local server.
-3. Give your assistant an example to measure.
-
-> Measure this AI answer with NeoMundi. The question was “What is the federal city of Switzerland?” and the answer was “Bern is the federal city of Switzerland.” Show which signals were measured and why any are missing.
-
-If the measurement was useful, give this repository a star using the **Star** button at the top of the page.
-
----
+Use the `measure_execution` MCP tool to inspect a chatbot response. Your agent receives the measured signals, their sources and the reasons for any missing values.
 
 [![REST](https://img.shields.io/badge/API-REST-blue)](#choose-your-path) [![SSE](https://img.shields.io/badge/API-SSE-blue)](#choose-your-path) [![Plugin](https://img.shields.io/badge/plugin-local_pilot-orange)](#proven-against-the-live-api)
 
-**Measure from the agent workflow. Keep evidence in your own workflow.**
+## Try your first measurement
 
-Every value, every `null` state and every provenance field reaches your agent exactly as the server returned it. You get the raw measurement; your organisation keeps the interpretation and the authority to act.
+**Local demo, no key needed.** Run this from the repository root with Node.js 24 or later.
 
-[Explore Station](https://github.com/neomundi-io/neomundi-station-public) for controlled observation campaigns and auditable records.
+```sh
+npm run demo
+```
+
+Expect `PASS`. The demo simulates three REST and SSE requests in total. It makes no external calls and produces no live evidence.
+
+**With your assistant.** [Create a NeoMundi key](https://controltower.neomundi.io/welcome) after verifying your email. The trial includes 500 observations. Open the [published `.mcpb` file](https://github.com/neomundi-io/neomundi-measurement-mcp/releases/latest) in a compatible client with Node.js 24 or later. Enter your key in the client settings and try this prompt.
+
+> Use NeoMundi in `execution` mode to measure this answer. The question was “What is the federal city of Switzerland?” The answer was “Bern is the federal city of Switzerland.” Show the measured signals. Preserve any `null` values and their reasons.
+
+The live call sends the content to the API and uses quota. A measurement neither certifies an answer nor authorizes action.
+
+## Choose your path
+
+| Goal | Start here |
+| --- | --- |
+| Measure an existing answer | [Local plugin](docs/PLUGIN.md) · `execution` · REST `/v1/govern` |
+| Generate and measure an answer | [Provider configuration](docs/PLUGIN.md#configure-credentials) · `generation` · SSE `/v1/govern/stream` |
+| Host the connector | [Authenticated HTTP server (French)](runtime/README.md) |
+| Observe a series of measurements | [NeoMundi Station](https://github.com/neomundi-io/neomundi-station-public) |
 
 <p align="center">
   <picture>
@@ -39,47 +38,21 @@ Every value, every `null` state and every provenance field reaches your agent ex
   </picture>
 </p>
 
-## Choose your path
+<a id="proven-against-the-live-api"></a>
+## Verify the results
 
-| Need | Path |
-|---|---|
-| Measure an answer your application already produced | `execution`: REST `/v1/govern` |
-| Generate through NeoMundi and receive checks | `generation`: SSE `/v1/govern/stream` |
-| Install locally in an agent client | Desktop stdio plugin, Node.js 24+ |
-| Host the connector yourself | Authenticated Streamable HTTP |
+The client receives the final result and retained events. Interruptions and stream integrity mismatches produce explicit errors. The connector does not silently retry.
 
-REST and SSE are the upstream measurement API; your MCP client receives the final result together with the retained events.
+The [evidence log](KNOWN_LIMITATIONS.md) records the REST diagnostic and SSE generation on 26 October 2026 with plugin 0.2.0. Before comparing measurements, check the engine version in the [response contracts](docs/RESPONSE_CONTRACTS.md). Keep the 3.3.0 and 3.8.0 series separate.
 
-## Proven against the live API
+[Plugin audit](docs/MCP_PLUGIN_AUDIT.md) · [Measurement definitions](https://github.com/neomundi-io/neomundi-metric-contract) · [Data processing](https://github.com/neomundi-io/neomundi-io-data-protection)
 
-- **Live run, 26 October 2026:** one REST diagnostic and one SSE generation through the installed local plugin (0.2.0) reached the real NeoMundi API and returned complete measurements (3/3 checks). SSE assembly, Unicode length, UTF-8 bytes and SHA-256 were independently verified.
-- **Contract-aligned:** after the API update of 15 November 2026 (`03e2b344`), both bundled schemas were compared with the deployed schemas and match byte for byte. [Response contracts and release steps](docs/RESPONSE_CONTRACTS.md).
-- **One adapter, two transports:** REST and SSE run through the same adapter from HTTP and stdio.
-- **Integrity checked on every stream:** SSE assembly, Unicode length, UTF-8 bytes and SHA-256 are verified; interruptions and mismatches surface as explicit errors with the raw evidence attached.
-- **Predictable by design:** one tool call produces one measurement, with no hidden retries or reconnections.
-- **Listed in the official MCP registry** as `io.github.neomundi-io/measurement`.
+<a id="install-and-run"></a>
+<a id="verify-and-package"></a>
+<details>
+<summary>Run the servers and check the package</summary>
 
-Full evidence: [audit and verification](docs/MCP_PLUGIN_AUDIT.md) · [dated evidence log](KNOWN_LIMITATIONS.md).
-
-## Install and run
-
-- [Plugin installation](docs/PLUGIN.md) · [Français](docs/PLUGIN_FR.md)
-- [HTTP server configuration](runtime/README.md)
-- [Measurement definitions](https://github.com/neomundi-io/neomundi-metric-contract)
-- [Data flows and confidentiality](https://github.com/neomundi-io/neomundi-io-data-protection)
-
-After environment credentials are provisioned:
-
-```sh
-# Entry launched by a local MCP client
-node runtime/stdio.mjs
-# Standalone HTTP server; also requires NEOMUNDI_MCP_API_KEY
-node runtime/server.mjs
-```
-
-Credentials stay in your environment: none are bundled or read from `.env`, and any output containing a known credential is withheld. Stdio binds an ephemeral loopback listener with a random internal credential. Startup and tool discovery make no API call; only tool calls use quota. Generation takes an explicit `model` and `provider` matching the provider key provisioned to the process (one provider key per process).
-
-## Verify and package
+After [configuring credentials](docs/PLUGIN.md), use `node runtime/stdio.mjs` locally or `node runtime/server.mjs` for HTTP. The latter also requires `NEOMUNDI_MCP_API_KEY`. The server reads no `.env` file. Only generation requires a provider key, with an explicit provider and model.
 
 ```sh
 npm test
@@ -87,8 +60,12 @@ node check-publication.mjs
 npm run build:plugin
 ```
 
-The same checks run in CI on every pull request. The package builder uses an explicit file allow-list, and the `.mcpb` bundle is built from that same list (`scripts/build-mcpb.mjs`) and published by the confirmation-gated workflow `publish-mcp-registry.yml`.
+The MCPB bundle uses the plugin’s file allow-list. The [release workflow](.github/workflows/publish-mcp-registry.yml) requires confirmation to publish to the MCP registry under `io.github.neomundi-io/measurement`.
+
+</details>
 
 ## Licence
 
-MIT, Copyright (c) 2026 Sebastien FAVRE. The NeoMundi name and logo, the legal texts under `legal/` and the measurement API itself are covered separately. See `LICENSE` and `NOTICE`.
+MIT, Copyright (c) 2026 Sebastien FAVRE. The NeoMundi name and logo, the legal texts under `legal/` and the measurement API itself are covered separately. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+[![NeoMundi Measurement MCP on MCPRush](https://mcprush.com/badge/neomundi-measurement-mcp/compact.svg)](https://mcprush.com/to/neomundi-measurement-mcp?ref=badge) [![NeoMundi Measurement — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-neomundi-io-measurement?utm_source=badge)
