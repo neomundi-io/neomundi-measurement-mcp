@@ -1,6 +1,6 @@
 # Privacy Policy — Neomundi Research
 
-**Version of 1 November 2026.** Canonical copy of the page published at `https://neomundi.org/en/privacy-policy`, rendered as text from the served page. **The French version prevails.**
+**Version of 25 December 2026.** Canonical copy of the page published at `https://neomundi.org/en/privacy-policy`, rendered as text from the served page. **The French version prevails.**
 
 ---
 
@@ -114,76 +114,70 @@ through our contact form:
 
 ### NeoMundi measurement service
 
-Besides this website, the association publishes an **experimental measurement
-service** reachable over the MCP protocol, and the measurement API behind it.
-Access is restricted to authorised participants and governed by the [terms of
-use](https://neomundi.org/en/terms-of-use).
+Neomundi Recherche offers an experimental measurement service through its API
+and MCP connector. Depending on how you access it, see the [portal terms of
+service](https://controltower.neomundi.io/terms) or the [MCP connector terms
+of use](https://neomundi.org/en/terms-of-use). If you take part in a pilot,
+also refer to your pilot agreement.
 
-**Measuring an AI response requires reading it.** What you submit is
-therefore transmitted to our measurement infrastructure. This is not a
-setting we could switch off: it is what measuring is.
+**We process the text you submit to perform a measurement.** Depending on the
+analysis, service providers may receive some or all of it. Excerpts may
+remain in your results and in some exports.
 
 #### What the service receives
 
-When a measurement is requested, the service receives:
+Depending on how you use the service, we may receive the following
+information.
 
 - the **prompt** submitted to the observed system;
 - the **response** produced by that system;
 - the **context excerpts and documents** you attach;
-- the **technical request information**: timestamp, request identifier, HTTP
-method and path, calling IP address, lengths and token counts, latency.
+- **technical request information**, including the timestamp, request
+identifier, HTTP method and path, IP address, text lengths, token counts and
+response time.
 
-These elements **may contain personal data if you submit any**. The terms of
-use prohibit submitting sensitive data, and **no technical control enforces
-that prohibition**: it is declarative.
+These materials may contain personal data. Remove sensitive or unnecessary
+information and never paste access keys into the texts you submit for
+analysis. Automatic filtering cannot guarantee their removal.
 
 #### From the connector to the measurement API
 
-- The MCP connector and the measurement API are **two separate services** on
-two separate machines: MCP transport and downstream measurement transport are
-distinct.
-- The connector **computes no signal**: it forwards and returns.
-- The connector **retains nothing**: it writes no file, logs no content and
-records no IP address.
-- In observation mode it forwards the execution object you supply. In
-generation mode it sends the generation arguments and the configured provider
-credential upstream.
+- The MCP connector forwards your request to the measurement API and returns
+the results. The API computes the indicators.
+- To analyse an existing response, the connector forwards the material you
+supply. This does not require a model provider API key.
+- To generate a response in real time, the connector sends the generation
+parameters and the provider API key configured on the server to the
+measurement API. The API uses that key to contact the selected provider.
+- Your originating tool and the services that receive the request may retain
+data according to their own settings.
 
-#### Local evaluators and the Infomaniak inference service
+#### Which providers receive the texts?
 
-A measurement draws on five analyses. **Three run on our own servers**; two
-are transmitted to an Infomaniak inference service.
+We calculate stability on our servers. Depending on the requested analysis,
+we send some or all of the texts to **Infomaniak**’s inference service to
+assess coherence, semantic risk, factuality or semantic instability.
 
-On our servers, with no third party involved:
+Document analysis may send the question, response and document passages to
+**Cohere**. If you ask the service to generate a response, the selected model
+provider receives the request. Each provider’s retention periods depend on
+its terms and the service configuration.
 
-- **stability**, computed without a model;
-- **coherence**, by an embedding model running locally;
-- **semantic risk**, by a moderation model running locally.
+#### What results and exports may contain
 
-Transmitted to the Infomaniak inference service, which provides the model:
+- the indicators the service was able to measure,
+- the status of each measurement and the reason given for any unavailable
+measurement,
+- evaluator identifiers, versions and fingerprints used to trace the
+measurement,
+- any associated decision and its basis,
+- the lengths of the question and response,
+- depending on the analysis, excerpts from submitted responses or documents,
+quotations and explanations.
 
-- the **factuality** analysis and **semantic instability**.
-
-**This is the only point at which submitted content leaves our machines.**
-What that service retains of the content it receives is governed by
-Infomaniak’s own terms and **cannot be verified from our systems**.
-
-#### The results produced
-
-- the signals measured, where they are;
-- the **measurement state** and the named cause of each non-measurement;
-- the **provenance**: evaluator identifiers, versions, fingerprints;
-- the decision and its basis;
-- the **lengths** of the prompt and the response;
-- where factuality analysis exceeds its threshold, **up to five short
-excerpts of the response, copied verbatim**, with a category and a brief
-explanation.
-
-That last point is the most important in this section, and we state it
-plainly: **your prompt is never retained** — only its length is — but
-**excerpts of the response may be**. As an indication, on 1 November 2026,
-6.5% of recorded measurements carried such excerpts, averaging 498
-characters.
+**An excerpt can reproduce a short text in full.** Measurements may therefore
+contain personal data from the materials you submit. Avoid sending secrets or
+personal information unnecessary for the analysis.
 
 Results are tied to a **measurement version**. Two results produced under
 diverging versions are not comparable, and the service says so. **An absence
@@ -191,64 +185,81 @@ of measurement is never presented as a favourable result**.
 
 #### Technical logs
 
-- API and web-server logs record the **calling IP address**, the timestamp,
-the HTTP method and path, the response code, the user agent and the referrer.
-- **No submitted content appears in them**: searching the logs examined for
-the prompt and the response returns no occurrence.
-- Web-server logs are kept for **14 days**.
-- Container logs and the system journal **have no rotation configured**: we
-therefore cannot state any duration for them.
-- The MCP connector keeps no log.
+- Technical logs can record connection data such as the IP address,
+timestamp, HTTP method and path, response code, user agent or referrer.
+- These logs support troubleshooting and security. A review of a sample
+cannot establish that all workflows and error paths exclude content.
+- Retention depends on the log and the system involved.
+- No uniform automatic deletion period has been established for container and
+system logs.
+- The MCP connector and the receiving services have separate log lifecycles.
 
 #### Logs, content, measurements and scientific evidence
 
-These four sets are distinct, and **a statement that is true of one is not
-true of the others**:
+Processing a request, keeping measurement results, maintaining technical logs
+and publishing research serve different purposes.
 
-- **technical logs** carry connection metadata, not content;
-- **submitted content** is transmitted in order to be measured; the prompt is
-not retained, excerpts of the response may be;
-- **measurements** are the signals, the states and the provenance; they are
-retained;
-- **scientific evidence** is what may be published from a pilot. Taking part
-in a pilot does not, in itself, authorise publication of its dataset: the
-conditions are set by the participation agreement.
+- **Technical logs** may contain connection data used for security.
+- **Submitted content** is processed for measurement. Response and document
+excerpts may remain in stored results.
+- **Measurements** include signals, their status and provenance. They can
+remain on record after an account is closed.
+- Participation in a pilot does not authorise publication of its data. Any
+publication depends on the pilot arrangements and applicable permissions.
+
+#### NeoMundi’s own scientific campaigns
+
+For its own experimental campaigns, Neomundi Recherche may retain questions
+and responses in full when the protocol requires this to analyse, reproduce
+or verify the results. Questions may belong to a versioned question set and
+responses may be stored in the research register.
+
+This applies only to exchanges produced for those experiments. It does not
+authorise the reuse of exchanges from users, customers, pilots or other third
+parties. Using the API or a public assistant does not make you a participant
+in these campaigns. Publication of internal campaign results requires a
+separate decision.
 
 #### Retention
 
-- MCP connector: **no retention**.
-- Web-server logs: **14 days**.
-- Database backups: **14 days**.
-- Measurements, provenance and retained excerpts: **no duration is currently
-configured**. The oldest records date from May 2026.
-- Container logs and system journal: **no rotation configured**.
+- The MCP connector forwards the material needed for analysis. The
+originating tool may also retain a copy depending on its configuration.
+- Web logs. Access files and their rotation are separate from measurement
+content. No single retention period has been verified across all logs.
+- Database backups may remain for more than 14 days. The retention period
+depends on storage location, versioning and backup rotation.
+- There is no uniform deadline for automatically deleting measurements and
+excerpts. Retention depends on the need to trace an operation, verify
+evidence or reproduce an experiment, as well as any applicable protocol or
+agreement.
+- System and container logs. Available checks do not establish a common
+retention period.
 
-We prefer to put it this way rather than announce a duration we have not set.
-A retention period is being decided; this page will be updated once it is
-applied.
+Closing an account requires our team’s intervention. The time allowed to
+withdraw your request does not set a deadline for erasing all your data.
 
-Two consequences to know. **A deletion in the database only reaches backups
-when they expire**, up to 14 days later. And we do not guarantee the erasure
-of anything a third-party service may have retained on its side.
+Measurements, excerpts, evidence, audit logs, any accounting records and
+backup copies may remain after closure. Closing an account does not guarantee
+future access to reports. Keep your own copy of exported evidence.
 
 #### Purposes and legal bases
 
-- **Measuring submitted content** — to produce a measurement of the observed
-system’s behaviour. Basis relied on: the association’s legitimate interest in
-the scientific qualification of its instrument and, where a participation
-agreement is signed, its performance.
-- **Retaining measurements, provenance and excerpts** — to ensure the
-traceability and scientific reproducibility of a measurement. Basis relied
-on: the same legitimate interest.
-- **Keeping technical logs** — security, diagnosis and service continuity.
-Basis relied on: the legitimate interest in the security of the service.
-- **Administering access** — to authorise and follow a pilot’s participation.
-Basis relied on: performance of the participation agreement.
+- **Measuring submitted content.** To measure the behaviour of the observed
+system, the association relies on its legitimate interest in the scientific
+evaluation of its instrument and, where a participation agreement has been
+signed, on performance of that agreement.
+- **Retaining measurements, provenance and excerpts.** The association relies
+on the same legitimate interest to trace measurements and verify their
+scientific reproducibility.
+- **Technical logs.** The association relies on its legitimate interest in
+securing the service, diagnosing incidents and maintaining service
+continuity.
+- **Pilot access.** The association manages access and tracks participation
+to perform the participation agreement.
 
-Where processing rests on legitimate interest, **you may object to it**; we
-then examine the request against the grounds invoked. These bases are the
-ones relied on at this stage and are among the points still being
-consolidated.
+You may object to processing based on legitimate interests. We will assess
+your request in light of the grounds you give. The legal bases described here
+remain under review.
 
 #### Roles under the GDPR
 
@@ -257,33 +268,32 @@ effective responsibilities**, not on a blanket statement.
 
 - For the website processing described above, Neomundi Research determines
 the purposes and the means.
-- For the measurement service, two decisions overlap: **you decide what
-content you submit and for what purpose**; the association decides how
-measurement works, which evaluators are used and what is retained.
+- For the measurement service, you choose the content and the purpose of your
+request. The association determines how to perform the measurement, which
+evaluators to use and what data to retain.
 
-The final qualification, processing by processing, is among the points still
-being consolidated; for a pilot it is settled in its participation agreement.
-**We do not publish here a qualification we have not yet settled**.
+For each pilot, the agreement sets out the parties’ respective roles. Their
+roles for other processing activities of the measurement service remain under
+review.
 
 #### Processing outside the European Union
 
-Our measurement servers and the inference service used are hosted **in
-Switzerland**, by Infomaniak Network SA (Geneva). Switzerland benefits from
-an adequacy decision of the European Commission: the transfer is lawful
-without additional safeguards. We state it because a reader should not have
-to assume it.
+Infomaniak Network SA hosts the measurement API in Switzerland, outside the
+European Union. Depending on your request, processing may also involve
+Infomaniak’s inference service, Cohere for document analysis or the selected
+model provider for generation.
 
 #### Exercising your rights over the measurement service
 
-The rights set out under “Your Rights” apply. Three real limits must be
-known:
+The rights described in this policy also apply to the measurement service.
+The following points can help us review your request.
 
-- since the connector retains nothing, **there is nothing to delete there**:
-a request concerns the measurements and logs retained downstream;
-- access to the service **is not individualised at this stage**; to locate
-your records it helps to include the request identifiers and the dates
-concerned;
-- a deletion in the database only reaches backups when they expire.
+- Your request may concern your account, measurements or records retained by
+the services used.
+- If you know them, include the dates and identifiers of the requests
+concerned. Do not send access keys.
+- A change to the live database does not simultaneously change existing
+backup copies.
 
 Requests go through the [contact form](https://neomundi.org/en/contact-us).
 You may also lodge a complaint with the French data protection authority
@@ -291,21 +301,18 @@ You may also lodge a complaint with the French data protection authority
 
 #### What we cannot claim
 
-- that submitted content is not transmitted: **it is** — that is what
-measuring means;
-- that no content is retained: **excerpts of the response are**, under the
-conditions described above;
-- that your data does not leave the European Union: processing takes place in
-Switzerland;
-- a retention period for measurements: none is currently configured;
-- a guarantee of erasure covering what a third-party service retains on its
-side;
-- a certification or third-party attested compliance: **the service holds
-none**.
+- that all texts are processed exclusively on our servers,
+- that no text remains in results, evidence or backups,
+- that all data stay within the European Union,
+- that all data are deleted after a single fixed period,
+- that we can guarantee deletion of data held by each provider,
+- that the service holds third-party certification or an attestation of
+compliance.
 
 #### Points still being consolidated
 
-- the retention period for measurements and excerpts, and its implementation;
+- retention periods by purpose and verification of how these periods apply to
+excerpts, evidence and backups.
 - rotation of container logs and the system journal;
 - what the third-party inference service retains of the content it receives;
 - the final qualification of roles, processing by processing.
@@ -319,4 +326,4 @@ We may update this Privacy Policy from time to time.
 
 The most recent version will always be available on this page.
 
-Last update: 1 November 2026
+Last updated on 25 December 2026

@@ -64,6 +64,11 @@ copie de travail.
 
 ## 2bis. Politique de confidentialité — actualisée le 2026-11-01
 
+> **Mise à jour du 25 décembre 2026.** Les constats de novembre sur les
+> prestataires, les extraits et la conservation décrivent la situation
+> observée à cette date. Consultez la [politique de confidentialité actuelle](https://neomundi.org/politique-de-confidentialite)
+> et les [copies française et anglaise](legal/README.md#la-politique-de-confidentialité).
+
 | | Français | Anglais |
 |---|---|---|
 | Identifiant | **916** | **919** |
