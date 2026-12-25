@@ -1,27 +1,40 @@
-# Textes juridiques publiés — connecteur MCP NeoMundi
+# Textes juridiques du connecteur MCP NeoMundi
 
-**Politique de confidentialité mise à jour le 25 décembre 2026.**
-Les CGU du connecteur restent en version 1.0 depuis le 1er novembre 2026.
+**CGU 1.1 du 25 décembre 2026** · [Version française](CGU_MCP_v1.1_FR.md) · [English translation](CGU_MCP_v1.1_EN.md)
 
-Ce dossier ne contient que ce qui est **effectivement publié**, plus ce qui
-sert à le vérifier. Les projets de travail ne sont pas versés à ce dépôt
-public.
+Le français fait foi. Les fichiers Markdown ci-dessous sont les textes
+de référence. Les pages de l’association en reproduisent le contenu.
 
----
-
-## Les conditions générales
-
-| Fichier | Page publiée | Empreinte SHA-256 |
+| Texte | Page de l’association | Empreinte SHA-256 du fichier |
 |---|---|---|
-| [`CGU_MCP_FR.md`](CGU_MCP_FR.md) | `https://neomundi.org/cgu` | `01e5191f5b0f55785a8c43cd86f3286164a55387b95b3d7a83bf330b7a79034d` |
-| [`CGU_MCP_EN.md`](CGU_MCP_EN.md) | `https://neomundi.org/en/terms-of-use` | `346de3fc524d0ac0c2efa17c12ab384b0e264ca0bbe7c5084cb079a294e4473d` |
+| [FR](CGU_MCP_v1.1_FR.md) | [cgu](https://neomundi.org/cgu) | `2be7b5cfdfcab5e2f0a3f238b2bbd47aa009906f147f9946344f83cc44a4a174` |
+| [EN](CGU_MCP_v1.1_EN.md) | [en/terms-of-use](https://neomundi.org/en/terms-of-use) | `b71325f163f44514c5fadd7c03ae1c1cb80b74ffeef59345656277ca9013f07b` |
 
-**Le français prévaut.** La version anglaise est une traduction d'information
-et non un instrument juridique distinct.
+Les articles 3, 7, 9, 10, 14 et 16 précisent les données transmises, les
+prestataires, les résultats conservés et les responsabilités. Les articles
+6 et 13 distinguent la révocation individuelle et la suspension d’un accès
+partagé. L’article 4 requiert une nouvelle acceptation écrite.
 
-Ces fichiers sont la **source canonique**. Les pages publiées en sont la
-conversion ; en cas de divergence constatée, c'est la page publiée qui est
-rapprochée du fichier, jamais l'inverse.
+### Accepter la version 1.1
+
+1. Communiquer les CGU et l’empreinte du texte français au participant.
+2. Recueillir son accord écrit explicite. Consigner le signataire, la date,
+   la méthode, la version et l’empreinte acceptées dans le dossier du pilote,
+   en dehors de ce dépôt public.
+3. Conserver les accords antérieurs avec leur version d’origine. La connexion
+   OAuth et la consultation des pages ne recueillent aucune acceptation.
+
+### Historique
+
+La version 1.0 du 1er novembre 2026 reste consultable en
+[français](CGU_MCP_FR.md) et en [anglais](CGU_MCP_EN.md). Les deux
+empreintes historiques restent dans le registre. Les adresses publiques
+des CGU servent la nouvelle version. Pour vérifier une acceptation passée,
+utiliser le fichier et l’empreinte associés à sa version.
+
+Lors de la comparaison du 25 décembre, la mention du directeur de la
+publication sur les pages 1.0 différait de celle des fichiers 1.0.
+Les fichiers historiques restent inchangés.
 
 ---
 
@@ -58,18 +71,20 @@ sont publiées séparément.
 
 ## Le registre des versions
 
-[`cgu-versions.json`](cgu-versions.json) épingle chaque version par son
-**numéro** et par l'**empreinte SHA-256 de son texte**. Il est lisible par
-machine parce qu'il sert au mécanisme d'acceptation : l'article 4 des CGU
-exige qu'un participant accepte une **version identifiée par son empreinte**.
+Le champ `version_active` du [registre](cgu-versions.json) désigne le texte
+à proposer à une nouvelle signature. Le champ `acceptable` de chaque entrée
+est conservé dans son état historique. Ne pas sélectionner une version à
+partir de ce seul champ.
 
-```
+```sh
 node scripts/cgu-fingerprint.mjs
-# → « OK : 1 version(s). Version acceptable aujourd'hui : 1.0. »
+node --test tests/cgu-versions.test.mjs
 ```
 
-L'outil **recalcule** les empreintes et refuse de valider si l'une a dérivé.
-Cinq tests (`tests/cgu-versions.test.mjs`) échouent dans ce cas.
+Le contrôle vérifie les empreintes des deux langues, la date, le statut
+et les chemins des textes. Il ne consulte pas WordPress et ne crée
+aucun accord individuel. Si le contrôle échoue, suspendre la collecte
+de nouveaux accords jusqu’à correction.
 
 > **Les empreintes portent sur les octets versionnés** (`eol=lf` par
 > `.gitattributes`), pas sur une copie de travail. Une copie en CRLF produit

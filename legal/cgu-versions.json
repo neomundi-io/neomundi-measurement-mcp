@@ -1,5 +1,6 @@
 {
   "$comment": [
+    "Seule version_active désigne la version à proposer. Le champ acceptable de chaque entrée décrit son admissibilité à la publication et reste historique.",
     "Registre des versions de CGU. Source de verite lisible par machine.",
     "Chaque entree epingle une version par l'EMPREINTE DE SON TEXTE CANONIQUE,",
     "c'est-a-dire le fichier Markdown de ce depot — pas la page HTML publiee,",
@@ -15,6 +16,7 @@
     "correspond plus a son fichier.",
     "Les empreintes portent sur les octets tels que versionnes: fins de ligne LF, imposees par .gitattributes (eol=lf). Une empreinte calculee sur une copie de travail en CRLF ne correspondrait a aucun clone."
   ],
+  "version_active": "1.1",
   "versions": [
     {
       "version": "1.0",
@@ -35,6 +37,26 @@
       "langue_faisant_foi": "fr",
       "acceptable": true,
       "note": "Premiere version publiee. Sans retroactivite: elle s'applique a compter du 2026-11-01. Les versions 0.1 a 0.4 etaient des projets, n'ont jamais ete publiees ni acceptees, et ne figurent pas ici. Toute modification du texte change son empreinte et appelle une NOUVELLE version, jamais une correction de celle-ci."
+    },
+    {
+      "version": "1.1",
+      "statut": "publie",
+      "date_entree_en_vigueur": "2026-12-25",
+      "documents": {
+        "fr": {
+          "fichier": "legal/CGU_MCP_v1.1_FR.md",
+          "sha256": "2be7b5cfdfcab5e2f0a3f238b2bbd47aa009906f147f9946344f83cc44a4a174",
+          "url_publiee": "https://neomundi.org/cgu"
+        },
+        "en": {
+          "fichier": "legal/CGU_MCP_v1.1_EN.md",
+          "sha256": "b71325f163f44514c5fadd7c03ae1c1cb80b74ffeef59345656277ca9013f07b",
+          "url_publiee": "https://neomundi.org/en/terms-of-use"
+        }
+      },
+      "langue_faisant_foi": "fr",
+      "acceptable": true,
+      "note": "Nouvelle acceptation écrite requise. Les acceptations antérieures restent attachées à leur version et à leur empreinte."
     }
   ]
 }

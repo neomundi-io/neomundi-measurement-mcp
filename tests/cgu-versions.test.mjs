@@ -12,18 +12,36 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { acceptableVersion, fingerprint, loadRegistry, verifyRegistry } from '../scripts/cgu-fingerprint.mjs';
 
-test('chaque empreinte du registre correspond encore à son fichier', () => {
-  const findings = verifyRegistry();
-  assert.deepEqual(findings, [],
-    'Une empreinte ne correspond plus. Le texte a changé : créer une NOUVELLE '
-    + 'version dans legal/cgu-versions.json, et ne pas corriger l\'empreinte de l\'ancienne.');
+// La date de publication sert d'horloge de test, y compris sur une CI dans un autre fuseau.
+const publication = '2026-12-25';
+
+test('le registre désigne explicitement la 1.1 indépendamment de l’ordre des entrées', () => {
+  const registry = loadRegistry();
+  assert.deepEqual(verifyRegistry(registry, publication), []);
+  assert.equal(registry.version_active, '1.1');
+  for (const versions of [registry.versions, registry.versions.toReversed()]) {
+    const active = acceptableVersion({ ...registry, versions }, publication);
+    assert.equal(active.version, '1.1');
+    assert.equal(active.date_entree_en_vigueur, publication);
+  }
+});
+
+test('les acceptations 1.0 restent vérifiables avec les deux textes du 1er novembre', () => {
+  const entry = loadRegistry().versions.find((e) => e.version === '1.0');
+  assert.equal(entry.acceptable, true);
+  assert.equal(entry.date_entree_en_vigueur, '2026-11-01');
+  assert.equal(entry.documents.fr.sha256, '01e5191f5b0f55785a8c43cd86f3286164a55387b95b3d7a83bf330b7a79034d');
+  assert.equal(entry.documents.en.sha256, '346de3fc524d0ac0c2efa17c12ab384b0e264ca0bbe7c5084cb079a294e4473d');
+  const original = { version_active: '1.0', versions: [entry] };
+  assert.equal(acceptableVersion(original, '2026-11-01'), entry);
 });
 
 test('les fichiers épinglés existent et sont les CGU', () => {
   for (const entry of loadRegistry().versions) {
     for (const [langue, document] of Object.entries(entry.documents)) {
       const texte = readFileSync(new URL('../' + document.fichier, import.meta.url), 'utf8');
-      assert.match(document.fichier, /^legal\/CGU_MCP_(FR|EN)\.md$/);
+      assert.match(document.fichier, /^legal\/CGU_MCP_(?:v\d+\.\d+_)?(FR|EN)\.md$/);
+      assert.ok(texte.includes(`Version ${entry.version}`));
       assert.equal(fingerprint(document.fichier), document.sha256);
       // Le texte doit porter la clause qui justifie tout le reste.
       const invariant = langue === 'fr'
@@ -49,18 +67,31 @@ test('une version acceptable est complètement décrite, ou elle ne l\'est pas',
   }
 });
 
-test('aucune version n\'est acceptable tant que les CGU sont un projet', () => {
-  // Garde volontaire. Elle tombera le jour où une version est validée et
-  // publiée — et ce test devra alors être mis à jour SCIEMMENT, pas par
-  // accident.
-  const acceptable = acceptableVersion();
-  const projets = loadRegistry().versions.filter((entry) => entry.statut === 'projet');
-  for (const entry of projets) {
-    assert.equal(entry.acceptable, false,
-      `${entry.version} est un projet : aucune acceptation ne peut être recueillie dessus`);
-  }
-  if (acceptable === null) {
-    assert.ok(projets.length > 0, 'si rien n\'est acceptable, il doit exister au moins un projet');
+test('avant la date d’effet, aucune bascule anticipée ni retour implicite à la 1.0', () => {
+  assert.equal(acceptableVersion(loadRegistry(), '2026-12-24'), null);
+});
+
+test('le contrôle refuse un registre incohérent et n’offre aucune version de repli', () => {
+  const cases = {
+    'pointeur absent': (r) => { delete r.version_active; },
+    'version inconnue': (r) => { r.version_active = '2.0'; },
+    'version dépassée': (r) => { r.version_active = '1.0'; },
+    'numéro dupliqué': (r, v) => { r.versions.push(structuredClone(v)); },
+    'projet': (r, v) => { v.statut = 'projet'; },
+    'version désactivée': (r, v) => { v.acceptable = false; },
+    'date impossible': (r, v) => { v.date_entree_en_vigueur = '2026-02-29'; },
+    'date absente': (r, v) => { delete v.date_entree_en_vigueur; },
+    'langue absente': (r, v) => { delete v.documents.en; },
+    'même texte': (r, v) => { v.documents.en = v.documents.fr; },
+    'lien erroné': (r, v) => { v.documents.fr.url_publiee = v.documents.en.url_publiee; },
+    'empreinte active altérée': (r, v) => { v.documents.fr.sha256 = '0'.repeat(64); },
+    'historique altéré': (r) => { r.versions.find((e) => e.version === '1.0').documents.en.sha256 = '0'.repeat(64); },
+  };
+  for (const [label, change] of Object.entries(cases)) {
+    const registry = loadRegistry();
+    change(registry, registry.versions.find((entry) => entry.version === '1.1'));
+    assert.ok(verifyRegistry(registry, publication).length > 0, label);
+    assert.equal(acceptableVersion(registry, publication), null, label);
   }
 });
 
