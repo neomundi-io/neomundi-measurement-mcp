@@ -370,6 +370,11 @@ pendant cette session.**
 
 # POLITIQUE DE CONFIDENTIALITÉ — elle couvre enfin le service, 1er novembre 2026
 
+> **Mise à jour du 25 décembre 2026.** Les constats de novembre sur les
+> prestataires, les extraits et la conservation décrivent la situation
+> observée à cette date. Consultez la [politique de confidentialité actuelle](https://neomundi.org/politique-de-confidentialite)
+> et les [copies française et anglaise](legal/README.md#la-politique-de-confidentialité).
+
 **Les deux pages publiées décrivent désormais le service de mesure**, et plus
 seulement le site. C'était le dernier écart entre les CGU et le reste du corpus :
 leur article 16 renvoyait à une politique qui ne décrivait pas le service.
@@ -826,6 +831,11 @@ débloquent la signature de la licence.
 ---
 
 # CLÔTURE JURIDIQUE — traitement en aval mesuré, 1er novembre 2026
+
+> **Mise à jour du 25 décembre 2026.** Les constats de novembre sur les
+> prestataires, les extraits et la conservation décrivent la situation
+> observée à cette date. Consultez la [politique de confidentialité actuelle](https://neomundi.org/politique-de-confidentialite)
+> et les [copies française et anglaise](legal/README.md#la-politique-de-confidentialité).
 
 **Cette section prime sur toutes les suivantes. Production non modifiée,
 moteur de mesure non modifié, aucun texte juridique publié.**

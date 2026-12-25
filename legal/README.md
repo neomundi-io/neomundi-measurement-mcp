@@ -1,7 +1,7 @@
 # Textes juridiques publiés — connecteur MCP NeoMundi
 
-**CGU v1.0 en vigueur depuis le 1er novembre 2026 ; politique de
-confidentialité actualisée le même jour.**
+**Politique de confidentialité mise à jour le 25 décembre 2026.**
+Les CGU du connecteur restent en version 1.0 depuis le 1er novembre 2026.
 
 Ce dossier ne contient que ce qui est **effectivement publié**, plus ce qui
 sert à le vérifier. Les projets de travail ne sont pas versés à ce dépôt
@@ -27,42 +27,34 @@ rapprochée du fichier, jamais l'inverse.
 
 ## La politique de confidentialité
 
-Actualisée le **2026-11-01** pour couvrir le service de mesure. Elle était
-jusque-là limitée au site, et les CGU y renvoyaient : c'était le dernier écart
-entre les deux documents.
+Les pages publiées en [français](https://neomundi.org/politique-de-confidentialite)
+et en [anglais](https://neomundi.org/en/privacy-policy) font référence.
+Ces copies reproduisent le texte et les liens des pages du **25 décembre 2026**.
+Les empreintes portent sur les fichiers Markdown encodés en UTF-8 avec fins de ligne LF.
 
 | Fichier | Page publiée | Empreinte SHA-256 |
 |---|---|---|
-| [`POLITIQUE_CONFIDENTIALITE_FR.md`](POLITIQUE_CONFIDENTIALITE_FR.md) | `https://neomundi.org/politique-de-confidentialite` | `c6e9b0a9a732986b01968cbbd66cf9f83d3387857de972a9029a884332456ec2` |
-| [`PRIVACY_POLICY_EN.md`](PRIVACY_POLICY_EN.md) | `https://neomundi.org/en/privacy-policy` | `29b50bfab4c554eb10eb7a5ee991a3d3ed96479195bc0aae6fd11a05fa6340d7` |
+| [`POLITIQUE_CONFIDENTIALITE_FR.md`](POLITIQUE_CONFIDENTIALITE_FR.md) | `https://neomundi.org/politique-de-confidentialite` | `43497178bf8112469f5f66c09a5e9905896d63ad33b4997441a4ff147d29eabb` |
+| [`PRIVACY_POLICY_EN.md`](PRIVACY_POLICY_EN.md) | `https://neomundi.org/en/privacy-policy` | `f97c7ba5f7778ddc96c3d61d38619637e5f8024458100a46347489250fc48a5c` |
 
-**Ces deux fichiers sont dérivés des pages publiées**, dans ce sens uniquement :
-ils sont produits en rendant le contenu servi en texte. Une divergence entre le
-fichier et la page est donc impossible par construction — le fichier **est** la
-page. C'est l'inverse de la règle qui vaut pour les CGU, et c'est voulu : une
-politique de confidentialité n'est pas acceptée par empreinte, donc rien
-n'oblige la page à suivre un fichier.
+### Service de mesure
 
-La section ajoutée s'appelle **« Service de mesure NeoMundi »** et compte
-quatorze sous-sections. Les douze sections préexistantes — site, formulaires,
-lettre d'information, statistiques, partage, sécurité, droits — sont
-**conservées telles quelles** : seuls un paragraphe de périmètre, la section de
-mesure et la date de mise à jour ont été écrits.
+- Les analyses de cohérence, de risque sémantique, de factualité et
+  d’instabilité sémantique peuvent transmettre des textes à Infomaniak.
+  L’analyse documentaire peut faire intervenir Cohere. La génération en
+  direct fait appel au fournisseur du modèle choisi.
+- Les résultats et certains exports peuvent contenir des extraits de
+  réponses ou de documents. Un texte court peut y figurer en entier.
+- Aucun délai uniforme de suppression automatique des mesures et des
+  extraits ne s’applique. Certaines données peuvent subsister après
+  la fermeture d’un compte.
+- Seuls les échanges produits pour les expériences internes de NeoMundi
+  entrent dans le périmètre de conservation intégrale prévu par leur
+  protocole. Les échanges des utilisateurs, clients et pilotes en sont exclus.
 
-### Ce que cette section dit, et qui compte
-
-- **le contenu soumis est transmis** — l'invite comprise. La page ne prétend
-  pas le contraire, parce que mesurer suppose de lire ;
-- **l'invite n'est jamais conservée, des extraits de la réponse peuvent
-  l'être** — déclaré avec son seuil, son plafond de cinq extraits et un
-  chiffre daté ;
-- **aucune durée de conservation des mesures n'est annoncée**, parce
-  qu'aucune n'est configurée. La page le dit au lieu de se taire ;
-- **les rôles RGPD dépendent du traitement** : la page énonce ce principe et
-  refuse de publier une qualification non arrêtée ;
-- une section **« Ce que nous ne pouvons pas affirmer »** liste six phrases
-  que l'association **n'écrit pas**, dont « aucun contenu n'est conservé » et
-  « vos données ne quittent pas l'Union européenne ».
+La mise à jour de la politique ne modifie ni les CGU du connecteur
+ni les acceptations enregistrées. Les [conditions du portail](https://controltower.neomundi.io/terms)
+sont publiées séparément.
 
 ## Le registre des versions
 
@@ -119,11 +111,9 @@ sur le service réel et consigné dans ce dépôt :
 - [propriété intellectuelle](../MCP_IP_LICENSE_AUDIT.md) — licences, marque ;
 - [matrice de conformité](../CGU_CONFORMITE_MATRICE.md) — écarts relevés.
 
-C'est ce qui explique les formulations les plus inhabituelles du texte : la
-limitation de l'article 6 — **l'accès n'est pas individualisé, donc la
-suspension est collective** — et l'article 10.2 — **des extraits de réponse
-peuvent être conservés, le prompt non**. Ces deux énoncés sont des constats de
-mesure, pas des choix rédactionnels.
+Ces rapports décrivent les configurations observées à la date des audits.
+Pour les destinataires des données et la conservation des résultats,
+consultez la [politique publiée](https://neomundi.org/politique-de-confidentialite).
 
 ---
 

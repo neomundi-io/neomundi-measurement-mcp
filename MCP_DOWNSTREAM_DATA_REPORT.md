@@ -1,5 +1,10 @@
 # Traitement en aval — faits vérifiés, inconnues, et preuves
 
+> **Mise à jour du 25 décembre 2026.** Les constats de novembre sur les
+> prestataires, les extraits et la conservation décrivent la situation
+> observée à cette date. Consultez la [politique de confidentialité actuelle](https://neomundi.org/politique-de-confidentialite)
+> et les [copies française et anglaise](legal/README.md#la-politique-de-confidentialité).
+
 **Relevé du 2026-11-01**, établi **par requête directe** sur la base et les
 journaux de production (`prod-cpu`), et par lecture du code déployé.
 
